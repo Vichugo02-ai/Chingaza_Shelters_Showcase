@@ -1,0 +1,2 @@
+Aquí van los renders de cada sitio: S-01.jpg a S-19.jpg (16:9).
+Mientras no existan, la app muestra maestra.jpg en escala de grises con el chip IMAGEN PENDIENTE.
