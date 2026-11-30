@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>19 Shelters · Páramo de Chingaza | SEM Ingeniería S.A.S.</title>
+<!-- Google Fonts: Space Grotesk, Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Forms & Container Queries -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration for MONO Design System -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: '#0E1116',
+            tenue: '#EEF0F2',
+            borderLine: '#D5D9DF',
+            secondaryTxt: '#5B6472',
+            accentYellow: '#FFC20E',
+            charcoalCard: '#1A1E24',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', 'monospace'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+<!-- Base Architectural Styles -->
+<style data-purpose="base-styling">
+    body {
+      background-color: #FFFFFF;
+      color: #0E1116;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .technical-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(14, 17, 22, 0.75);
+      backdrop-filter: blur(4px);
+      color: #FFFFFF;
+      padding: 3px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .technical-chip-light {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      color: #0E1116;
+      padding: 3px 8px;
+      border: 1px solid #D5D9DF;
+    }
+    .pin-pulse {
+      box-shadow: 0 0 0 0 rgba(255, 194, 14, 0.7);
+      animation: pulse-yellow 2s infinite;
+    }
+    @keyframes pulse-yellow {
+      0% { box-shadow: 0 0 0 0 rgba(255, 194, 14, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(255, 194, 14, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 194, 14, 0); }
+    }
+  </style>
+</head>
+<body class="w-full overflow-x-hidden selection:bg-accentYellow selection:text-ink">
+<!-- BEGIN: Navigation -->
+<header class="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+<nav aria-label="Navegación Principal" class="pointer-events-auto flex items-center justify-between gap-8 px-6 py-3 bg-white/90 backdrop-blur-md border border-borderLine rounded-full max-w-[840px] w-full shadow-none transition-all">
+<!-- Isotipo / Nombre Técnico -->
+<a class="flex items-center gap-2 group" href="#hero">
+<span class="w-2.5 h-2.5 bg-ink inline-block"></span>
+<span class="font-mono text-xs font-bold tracking-wider text-ink uppercase">SEM INGENIERÍA</span>
+</a>
+<!-- Enlaces Centrales -->
+<ul class="hidden md:flex items-center gap-6 font-mono text-xs text-secondaryTxt uppercase">
+<li><a class="hover:text-ink transition-colors" href="#proyecto">Programa</a></li>
+<li><a class="hover:text-ink transition-colors" href="#estandar">Estándar</a></li>
+<li><a class="hover:text-ink transition-colors" href="#conexiones">Sitios</a></li>
+<li><a class="hover:text-ink transition-colors" href="#entorno">Entorno</a></li>
+</ul>
+<!-- Botón Píldora Contacto -->
+<a class="font-mono text-xs uppercase px-4 py-1.5 bg-ink text-white rounded-full hover:bg-black transition-colors" href="#contacto">
+        Contacto
+      </a>
+</nav>
+</header>
+<!-- END: Navigation -->
+<main class="w-full">
+<!-- BEGIN: PortadaHero -->
+<section class="relative w-full pt-28 pb-12 overflow-hidden border-b border-borderLine flex flex-col items-center justify-start min-h-[920px]" id="hero">
+<!-- Titular Tipográfico Masivo de Borde a Borde -->
+<div class="w-full select-none pointer-events-none text-center leading-none z-0">
+<h1 class="font-display font-black text-ink tracking-tighter text-[13.5vw] uppercase m-0 p-0 leading-none">
+          CHINGAZA
+        </h1>
+</div>
+<!-- Imagen Enmarcada Sobrepuesta Tapando la Mitad Inferior del Texto -->
+<div class="relative w-full max-w-[1320px] px-6 -mt-[6.2vw] z-10">
+<div class="relative w-full h-[580px] border border-borderLine overflow-hidden bg-tenue">
+<img alt="Vista frontal shelter maestra Páramo de Chingaza" class="w-full h-full object-cover object-center" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX_KLN63LK0od8Ee8uRTM8eybOPZ7-hzoImAmY01pL6rYsp7Tbf4WkaRuIbx3qJ4j7rSItQJByfJQZ8dD4DbdisQePxt8Atda9Hwr6snzBwnzgcPzCS9X-eKSUAUIJfW-WPpsXYTFExUgsnn3eMO7fUDW-wj2xY4E5Y22UTdHhps6-k1E5YxR3WRzg2a8X9kyBLwhmulDquLFEVgd11ycvzf0Spqoux8eGa0QTrYIztLvQwSFnLVp2"/>
+<!-- Chip Técnico de Render -->
+<div class="absolute top-4 right-4 z-20">
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<!-- Overlay con Información Arquitectónica -->
+<div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent flex flex-col justify-end p-8 md:p-12 text-white">
+<div class="max-w-3xl space-y-2">
+<span class="font-mono text-xs tracking-widest text-white/80 uppercase block">
+                SEM INGENIERÍA · PARQUE NACIONAL NATURAL CHINGAZA · CUNDINAMARCA Y META
+              </span>
+<p class="font-display text-2xl md:text-4xl font-normal text-white tracking-tight">
+                19 shelters. Un programa de infraestructura eléctrica.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: PortadaHero -->
+<!-- BEGIN: FilaCincoImagenes -->
+<section class="w-full border-b border-borderLine bg-white py-12 px-6 overflow-hidden" data-purpose="transition-grid">
+<div class="max-w-[1440px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-3 items-center">
+<!-- Imagen 1: Dron Frontal -->
+<div class="relative h-[220px] border border-borderLine bg-tenue overflow-hidden">
+<img alt="Vista aérea frontal con dron" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyNMv-st32eoqGxv2mWMfthBdlkv-N8YPOTIP71J-PxLAxPcWsOi63YK7TsyNWM5JagTT1vZ1-BMEq6hKEdHaDhNG5-ozoOxnNNOLTAco2wuhX67G2IhDLE6P0kHl205hZnqYkfAtRw0CZyvh2LIZgFWyJ2fFMIB5WQFgxxXUmf7X_2jgzxLszrdGVN5WZm95nftV2dtGuHAn-HCpiuMKAeRxCIVanGoeexGMuhu7TXEvBwxiWzbxm"/>
+<div class="absolute top-2 right-2"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute bottom-2 left-2 font-mono text-[10px] text-white bg-ink/70 px-1.5 py-0.5">FIG. 4-2 / AÉREA</div>
+</div>
+<!-- Imagen 2: Cenital -->
+<div class="relative h-[220px] border border-borderLine bg-tenue overflow-hidden">
+<img alt="Vista cenital sin cubierta" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1eu4ALILwUlH6lxrPe97htp-SWiW8I5RKAcOcjMx8WsCNPfghz_TuWqX-bHegf89vQeW9s7uHQZr7kGSED7mTqGD_rZH3w91rck9FvF9dEZHlPZxTRLsSCZ-j6gfUYm8FA2UDnWbt6UwQvlX1PewHE5-7flSpEK4FqIFqr5Fwok3MgW3xW2Dsr40xxdzHmPh6t3HZHgEj4FHMbtZnsGH8fF26PPycskF6_OK-qiBPiROS3SYSIcss"/>
+<div class="absolute top-2 right-2"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute bottom-2 left-2 font-mono text-[10px] text-white bg-ink/70 px-1.5 py-0.5">FIG. 4-3 / CENITAL</div>
+</div>
+<!-- Imagen 3: Central Destacada (Rompe Cuadrícula verticalmente) -->
+<div class="relative h-[290px] border-2 border-ink bg-tenue overflow-hidden shadow-none z-10 -my-4">
+<img alt="Elevación maestra destacada" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX_KLN63LK0od8Ee8uRTM8eybOPZ7-hzoImAmY01pL6rYsp7Tbf4WkaRuIbx3qJ4j7rSItQJByfJQZ8dD4DbdisQePxt8Atda9Hwr6snzBwnzgcPzCS9X-eKSUAUIJfW-WPpsXYTFExUgsnn3eMO7fUDW-wj2xY4E5Y22UTdHhps6-k1E5YxR3WRzg2a8X9kyBLwhmulDquLFEVgd11ycvzf0Spqoux8eGa0QTrYIztLvQwSFnLVp2"/>
+<div class="absolute top-2 right-2"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute bottom-2 left-2 font-mono text-[10px] text-white bg-ink/90 px-2 py-0.5 uppercase tracking-wider">FIG. 4-1 / MAESTRA</div>
+</div>
+<!-- Imagen 4: Otra Ubicación -->
+<div class="relative h-[220px] border border-borderLine bg-tenue overflow-hidden">
+<img alt="Shelter en emplazamiento alterno" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCByrh8gD1Si7wVw5p6xJ7zGqFpz8JqGE4o5mJ-0_mqL_TqcriNArmN_YFKcAVx2n1AjKEVeakL6rvvHaZZA3FtnHaoO91y4n30TIW9yef9jYcMx0NEU2mgm5ZCRt-m2H-8Efw8pfdl3dFR8CUKep8gvzo7vu2vLfWWM6PJGSBY-Vxe-Mwu0YnMJ74CWyVt8XF-ntihaqniRcrN2_A8V2dSCvBVECphkSnNLY0rrlO9ZHQFZ-2A9DEo"/>
+<div class="absolute top-2 right-2"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute bottom-2 left-2 font-mono text-[10px] text-white bg-ink/70 px-1.5 py-0.5">FIG. 4-9 / SITIO ALT.</div>
+</div>
+<!-- Imagen 5: Paisaje de Conjunto -->
+<div class="relative h-[220px] border border-borderLine bg-tenue overflow-hidden">
+<img alt="Vista general del paisaje con lagunas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUIlAWkelE3lH1w7_0nP72MxncBhCaMUsHzjtCh69H-DO30tVZb3VTn4HGH3eiO9WR7Q5OYtA5iEP1cefn-o0Nwo3lfL8UQm1f5UBudiNENKTErZPjcq4w_Ls0TUp5Ij3IiSZHdUhYCX3BGMlGI9GdrM1ffBQMjz5bsiJB70vEoPkcQ4DXFa_CJ5HB6azXa71vVXcV2BNiIJFDalxCga5monvLAfS_HhiQuzvb_5-v5GUELi2rKeN2"/>
+<div class="absolute top-2 right-2"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute bottom-2 left-2 font-mono text-[10px] text-white bg-ink/70 px-1.5 py-0.5">FIG. 4-10 / PAISAJE</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FilaCincoImagenes -->
+<!-- BEGIN: EnunciadoProyecto -->
+<section class="w-full py-28 md:py-36 bg-white border-b border-borderLine text-center px-6" id="proyecto">
+<div class="max-w-[1000px] mx-auto space-y-6">
+<span class="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase">01 / EL PROYECTO</span>
+<h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-light text-ink tracking-tight leading-none">
+          Energía donde nace el agua.
+        </h2>
+<div class="w-12 h-px bg-ink mx-auto mt-8"></div>
+</div>
+</section>
+<!-- END: EnunciadoProyecto -->
+<!-- BEGIN: ElEstandarBento -->
+<section class="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6" id="estandar">
+<div class="max-w-[1320px] mx-auto">
+<!-- Encabezado de la Sección -->
+<div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+<span class="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase">02 / EL ESTÁNDAR</span>
+<h3 class="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight">
+            Un estándar. Todas sus caras.
+          </h3>
+<p class="font-sans text-secondaryTxt text-sm md:text-base leading-relaxed pt-2">
+            19 shelters eléctricos idénticos —media tensión, transformación y baja tensión— instalados en 19 sitios distintos del páramo de Chingaza.
+          </p>
+</div>
+<!-- Mosaico Bento Riguroso -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Tarjeta 1: Corte Longitudinal Principal -->
+<div class="md:col-span-8 border border-borderLine p-4 bg-white flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-borderLine mb-3">
+<span class="font-mono text-xs uppercase tracking-wider text-ink font-semibold">Corte Longitudinal Arquitectónico</span>
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<div class="relative w-full h-[380px] bg-tenue overflow-hidden border border-borderLine">
+<img alt="Corte longitudinal shelter con salas interiores" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDA0ekx85wJQQNgaqlJiOwJomfWK9VaehTq3UmDV9OFTILzo92DPqV4hcdjb90YKUN5F1L50eTpKYOohfqPba97FxPLoZTR1uSQasIH2MNsirpWNF7Myfhyraxrsp6kCxsvh9NmVt_YUTWeVkkHNns51yDiK5jB5ZcAgDBioNAFtlMZuoR2lVv_lErLVy-D90zqi3c2vO2JslfljpZrEv2Hk6q3kqOHiCP1321rj3YtLbjaauFLnbF"/>
+</div>
+<div class="pt-3 font-mono text-[11px] text-secondaryTxt flex justify-between">
+<span>ESCALA: S/E INTERNA</span>
+<span>EQUIPAMIENTO COMPLETO VISIBLE</span>
+</div>
+</div>
+<!-- Tarjeta 2: Vista Cenital sin Techo -->
+<div class="md:col-span-4 border border-borderLine p-4 bg-white flex flex-col justify-between">
+<div class="flex items-center justify-between pb-3 border-b border-borderLine mb-3">
+<span class="font-mono text-xs uppercase tracking-wider text-ink font-semibold">Planta Cenital</span>
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<div class="relative w-full h-[380px] bg-tenue overflow-hidden border border-borderLine">
+<img alt="Vista cenital sin techo de distribución" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1eu4ALILwUlH6lxrPe97htp-SWiW8I5RKAcOcjMx8WsCNPfghz_TuWqX-bHegf89vQeW9s7uHQZr7kGSED7mTqGD_rZH3w91rck9FvF9dEZHlPZxTRLsSCZ-j6gfUYm8FA2UDnWbt6UwQvlX1PewHE5-7flSpEK4FqIFqr5Fwok3MgW3xW2Dsr40xxdzHmPh6t3HZHgEj4FHMbtZnsGH8fF26PPycskF6_OK-qiBPiROS3SYSIcss"/>
+</div>
+<div class="pt-3 font-mono text-[11px] text-secondaryTxt flex justify-between">
+<span>DISTRIBUCIÓN 3 MÓDULOS</span>
+<span>ÁREA: 24 m²</span>
+</div>
+</div>
+<!-- Tarjeta 3: Sección de Conjunto Completa -->
+<div class="md:col-span-12 border border-borderLine p-4 bg-white">
+<div class="flex items-center justify-between pb-3 border-b border-borderLine mb-3">
+<span class="font-mono text-xs uppercase tracking-wider text-ink font-semibold">Corte Longitudinal Arquitectónico del Conjunto con Cimentación</span>
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<div class="relative w-full h-[400px] bg-tenue overflow-hidden border border-borderLine">
+<img alt="Corte de conjunto mostrando subsuelo y acometidas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWKBTjz7C47sD3hKwd2I2N74QrPlxMTXIAHtZeVKD74uDRpX2KgOl1y8sNfRPMSCqN579A8DvFzkS_yMxX5Ez3pjcgNRH7lEGtVGCVJTaLeMNt9WCmNGW37qSeU4-EbyzPjYJmngKDck3q6d9EgielVh0NsxCM-YadnrlUScSlWHPMP01ZkJ2mKNwSfvbmPsir41ZT7N5PvnVSH7Tr3sph0xGrJKZmioHINikSrY8Eci5f8MW_kPu3"/>
+</div>
+</div>
+<!-- Tarjeta 4: Subcuadrícula 3 Cortes Transversales -->
+<div class="md:col-span-4 border border-borderLine p-4 bg-white">
+<div class="flex items-center justify-between pb-2 border-b border-borderLine mb-3">
+<span class="font-mono text-xs text-ink font-medium">Sec. Transversal: Media Tensión</span>
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<div class="relative w-full h-[260px] bg-tenue overflow-hidden border border-borderLine">
+<img alt="Corte transversal sala de media tensión" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTE0q3eFUdimxgfCBORzUQxrs9jtZuBXZMc-CuDjSvUTXGktfv0hsaRMepqZL0CugFdkxlV4XQpJwWNfQypiO2HzKPYXtVoiN4IbiEVMvpjLv31r-iy1T1VWTjsWVKuTFsOuhiyy_pAtSl7aXabMxvgMwuLpCv3aCvrB8rDXi5zY1lwjdmUnpZxhZPjdJrGNnIZXg9AYlOgdB9yEJE71kHV53qLY8ZVC7Mh8e1wY2R6kJBYA8qT-xp"/>
+</div>
+<p class="font-mono text-[11px] text-secondaryTxt mt-2">Ductos y celdas 12 kV</p>
+</div>
+<div class="md:col-span-4 border border-borderLine p-4 bg-white">
+<div class="flex items-center justify-between pb-2 border-b border-borderLine mb-3">
+<span class="font-mono text-xs text-ink font-medium">Sec. Transversal: Transformador</span>
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<div class="relative w-full h-[260px] bg-tenue overflow-hidden border border-borderLine">
+<img alt="Corte transversal cámara del transformador" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg0sBkWb48bnzmYVqVQPrvV0cbVDbxrEzS-ptrAjkdDeBQGX_RlYChMD3cBOGArpOLNLLwbDR75vAyhX1k8guC2mP4Q5z1Ho4rt5231MR7aI-xmINPAWMF2wqzbgBH20hwzeQbDyhG9IKB8d7_pZAu3GVy6karsJ8qTpVmhbP6VTqSldTLgnrvOs1Klrgx6U-9c_vslGO7ZACc_jxvi1uygzk6hDG1klY9kTps1eAoTiAy-KunrRTc"/>
+</div>
+<p class="font-mono text-[11px] text-secondaryTxt mt-2">Unidad trifásica 630 kVA</p>
+</div>
+<div class="md:col-span-4 border border-borderLine p-4 bg-white">
+<div class="flex items-center justify-between pb-2 border-b border-borderLine mb-3">
+<span class="font-mono text-xs text-ink font-medium">Sec. Transversal: Baja Tensión</span>
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<div class="relative w-full h-[260px] bg-tenue overflow-hidden border border-borderLine">
+<img alt="Corte transversal sala de baja tensión" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoWMcy13yOtl-N9HZTxD0LEs4oMOcOzfAJXjy38w3f8KHF9qFT263TiK6L1B6I97TIAX-mviu_FGs_CkwDnVG1nbOuFntBmgAdbxokOhSHjbTGlv0VnFwYZvRHS_Q-rIAh7JgUAavYevf0h9w5D7MGjchOQOitCiDt6bms6jTUGR_MyVDaMU3SQAUhq_fU4hF55z-qFoAtKIgODPwicEA67FwCTiGINByUE6VXDo_38WphFVbtJEtA"/>
+</div>
+<p class="font-mono text-[11px] text-secondaryTxt mt-2">Distribución y acometida a caja</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ElEstandarBento -->
+<!-- BEGIN: SeccionArquitecturaFull -->
+<section class="relative w-full h-[85vh] min-h-[640px] border-b border-borderLine overflow-hidden bg-ink">
+<img alt="Arquitectura shelter en páramo" class="w-full h-full object-cover brightness-95" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX_KLN63LK0od8Ee8uRTM8eybOPZ7-hzoImAmY01pL6rYsp7Tbf4WkaRuIbx3qJ4j7rSItQJByfJQZ8dD4DbdisQePxt8Atda9Hwr6snzBwnzgcPzCS9X-eKSUAUIJfW-WPpsXYTFExUgsnn3eMO7fUDW-wj2xY4E5Y22UTdHhps6-k1E5YxR3WRzg2a8X9kyBLwhmulDquLFEVgd11ycvzf0Spqoux8eGa0QTrYIztLvQwSFnLVp2"/>
+<div class="absolute inset-0 bg-ink/40"></div>
+<!-- Chip Técnico -->
+<div class="absolute top-8 right-8 z-20">
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<!-- Contenido Centrado Rotundo -->
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10">
+<span class="font-mono text-xs tracking-widest text-white/80 uppercase mb-4">03 / ARQUITECTURA</span>
+<h2 class="font-display text-5xl md:text-8xl font-medium text-white tracking-tight">
+          Media tensión.
+        </h2>
+<span class="mt-4 font-mono text-xs text-white/70 uppercase tracking-widest">
+          SHELTER ELEVADO AUTÓNOMO · ENTORNO DE PÁRAMO ALTOANDINO
+        </span>
+</div>
+</section>
+<!-- END: SeccionArquitecturaFull -->
+<!-- BEGIN: SeccionNegraManifiesto -->
+<section class="w-full py-28 md:py-36 bg-ink text-white border-b border-white/10 px-6">
+<div class="max-w-[1240px] mx-auto">
+<span class="font-mono text-xs tracking-widest text-white/50 uppercase block mb-8">PROGRAMA ESTRUCTURAL &amp; ELÉCTRICO</span>
+<blockquote class="font-display text-2xl sm:text-4xl md:text-5xl font-light text-white leading-tight tracking-tight max-w-5xl">
+          “Media tensión, transformación y baja tensión en un mismo volumen elevado, con acometida enterrada desde el poste de llegada.”
+        </blockquote>
+</div>
+</section>
+<!-- END: SeccionNegraManifiesto -->
+<!-- BEGIN: SeccionNegraTarjetas -->
+<section class="w-full py-28 md:py-36 bg-ink text-white border-b border-white/10 px-6">
+<div class="max-w-[1100px] mx-auto">
+<div class="mb-16">
+<span class="font-mono text-xs font-semibold tracking-widest text-white/50 uppercase">04 / SECCIONES</span>
+<h3 class="font-display text-3xl md:text-5xl font-normal text-white tracking-tight mt-2">
+            Cada sección, a la vista.
+          </h3>
+</div>
+<!-- Tres Tarjetas Grandes Apiladas -->
+<div class="space-y-8">
+<!-- Tarjeta 01: Media Tensión -->
+<article class="bg-charcoalCard border border-white/10 rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="w-full md:w-1/2 relative h-[320px] bg-black/40 overflow-hidden border border-white/10 rounded">
+<img alt="Sección Media Tensión" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTE0q3eFUdimxgfCBORzUQxrs9jtZuBXZMc-CuDjSvUTXGktfv0hsaRMepqZL0CugFdkxlV4XQpJwWNfQypiO2HzKPYXtVoiN4IbiEVMvpjLv31r-iy1T1VWTjsWVKuTFsOuhiyy_pAtSl7aXabMxvgMwuLpCv3aCvrB8rDXi5zY1lwjdmUnpZxhZPjdJrGNnIZXg9AYlOgdB9yEJE71kHV53qLY8ZVC7Mh8e1wY2R6kJBYA8qT-xp"/>
+<div class="absolute top-3 right-3"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+</div>
+<div class="w-full md:w-1/2 space-y-4">
+<div class="font-mono text-sm text-accentYellow font-bold tracking-widest">[ 01 ]</div>
+<h4 class="font-display text-2xl md:text-3xl font-normal text-white">Media tensión</h4>
+<p class="font-sans text-white/70 text-sm md:text-base leading-relaxed">
+                4 celdas CHINT 12 kV AIS, acometida enterrada desde la caja CS276-1 del poste;
+              </p>
+<div class="pt-4 border-t border-white/10 font-mono text-xs text-white/40 flex gap-6">
+<span>VOLTAJE: 12 kV</span>
+<span>TECNOLOGÍA: AIS</span>
+</div>
+</div>
+</article>
+<!-- Tarjeta 02: Transformador -->
+<article class="bg-charcoalCard border border-white/10 rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="w-full md:w-1/2 relative h-[320px] bg-black/40 overflow-hidden border border-white/10 rounded">
+<img alt="Sección Transformador" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg0sBkWb48bnzmYVqVQPrvV0cbVDbxrEzS-ptrAjkdDeBQGX_RlYChMD3cBOGArpOLNLLwbDR75vAyhX1k8guC2mP4Q5z1Ho4rt5231MR7aI-xmINPAWMF2wqzbgBH20hwzeQbDyhG9IKB8d7_pZAu3GVy6karsJ8qTpVmhbP6VTqSldTLgnrvOs1Klrgx6U-9c_vslGO7ZACc_jxvi1uygzk6hDG1klY9kTps1eAoTiAy-KunrRTc"/>
+<div class="absolute top-3 right-3"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+</div>
+<div class="w-full md:w-1/2 space-y-4">
+<div class="font-mono text-sm text-accentYellow font-bold tracking-widest">[ 02 ]</div>
+<h4 class="font-display text-2xl md:text-3xl font-normal text-white">Transformador</h4>
+<p class="font-sans text-white/70 text-sm md:text-base leading-relaxed">
+                630 kVA en sala propia, con puertas dobles de celosía;
+              </p>
+<div class="pt-4 border-t border-white/10 font-mono text-xs text-white/40 flex gap-6">
+<span>POTENCIA: 630 kVA</span>
+<span>VENTILACIÓN NATURAL</span>
+</div>
+</div>
+</article>
+<!-- Tarjeta 03: Baja Tensión -->
+<article class="bg-charcoalCard border border-white/10 rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-center gap-8">
+<div class="w-full md:w-1/2 relative h-[320px] bg-black/40 overflow-hidden border border-white/10 rounded">
+<img alt="Sección Baja Tensión" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoWMcy13yOtl-N9HZTxD0LEs4oMOcOzfAJXjy38w3f8KHF9qFT263TiK6L1B6I97TIAX-mviu_FGs_CkwDnVG1nbOuFntBmgAdbxokOhSHjbTGlv0VnFwYZvRHS_Q-rIAh7JgUAavYevf0h9w5D7MGjchOQOitCiDt6bms6jTUGR_MyVDaMU3SQAUhq_fU4hF55z-qFoAtKIgODPwicEA67FwCTiGINByUE6VXDo_38WphFVbtJEtA"/>
+<div class="absolute top-3 right-3"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+</div>
+<div class="w-full md:w-1/2 space-y-4">
+<div class="font-mono text-sm text-accentYellow font-bold tracking-widest">[ 03 ]</div>
+<h4 class="font-display text-2xl md:text-3xl font-normal text-white">Baja tensión</h4>
+<p class="font-sans text-white/70 text-sm md:text-base leading-relaxed">
+                4 tableros de 2,0 × 0,8 × 0,8 m, salida por canaleta vertical a la caja CS276-1.
+              </p>
+<div class="pt-4 border-t border-white/10 font-mono text-xs text-white/40 flex gap-6">
+<span>DIMENSIONES: 2.0x0.8x0.8 m</span>
+<span>SALIDA SUBTERRÁNEA</span>
+</div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- END: SeccionNegraTarjetas -->
+<!-- BEGIN: AlcanceProgramaMetricas -->
+<section class="w-full bg-white border-b border-borderLine">
+<!-- Encabezado de Sección -->
+<div class="max-w-[1320px] mx-auto px-6 pt-24 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<span class="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase">05 / ALCANCE DEL PROGRAMA</span>
+<h3 class="font-display text-3xl md:text-4xl font-normal text-ink tracking-tight mt-1">
+            Vuelo de reconocimiento &amp; Métricas
+          </h3>
+</div>
+<span class="font-mono text-xs text-secondaryTxt uppercase">Inspección aérea Chingaza S-01 a S-19</span>
+</div>
+<!-- Frame Visualizador de Dron con UI de Video Minimalista -->
+<div class="max-w-[1320px] mx-auto px-6 mb-12">
+<div class="relative w-full h-[520px] bg-tenue border border-borderLine overflow-hidden group">
+<img alt="Vista aérea de dron pausada" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyNMv-st32eoqGxv2mWMfthBdlkv-N8YPOTIP71J-PxLAxPcWsOi63YK7TsyNWM5JagTT1vZ1-BMEq6hKEdHaDhNG5-ozoOxnNNOLTAco2wuhX67G2IhDLE6P0kHl205hZnqYkfAtRw0CZyvh2LIZgFWyJ2fFMIB5WQFgxxXUmf7X_2jgzxLszrdGVN5WZm95nftV2dtGuHAn-HCpiuMKAeRxCIVanGoeexGMuhu7TXEvBwxiWzbxm"/>
+<!-- Chip Técnico -->
+<div class="absolute top-4 right-4 z-20">
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<!-- Video UI Minimalista -->
+<div class="absolute bottom-0 inset-x-0 bg-ink/75 backdrop-blur-sm p-4 flex items-center justify-between text-white font-mono text-xs border-t border-white/10">
+<div class="flex items-center gap-3">
+<span class="w-3 h-3 bg-accentYellow inline-block rounded-full"></span>
+<span>PAUSA · REGISTRO DRON 4K</span>
+</div>
+<div class="flex items-center gap-4">
+<span>0:42 / 3:15</span>
+<div class="w-32 h-1 bg-white/20 rounded-full overflow-hidden">
+<div class="w-[22%] h-full bg-white"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Banda de Métricas Numéricas MONO -->
+<div class="border-t border-borderLine bg-white">
+<div class="max-w-[1320px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-borderLine">
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-secondaryTxt block mb-2">Shelters</span>
+<span class="font-display text-4xl lg:text-5xl font-normal text-ink">19</span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-secondaryTxt block mb-2">Capacidad Total</span>
+<div>
+<span class="font-display text-4xl lg:text-5xl font-normal text-ink">11,97</span>
+<span class="font-mono text-xs text-secondaryTxt block mt-1">MVA (19 × 630 kVA)</span>
+</div>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-secondaryTxt block mb-2">Por Shelter</span>
+<span class="font-display text-4xl lg:text-5xl font-normal text-ink">630 <span class="text-xl">kVA</span></span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-secondaryTxt block mb-2">Media Tensión</span>
+<span class="font-display text-4xl lg:text-5xl font-normal text-ink">12 <span class="text-xl">kV</span></span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-secondaryTxt block mb-2">Planta</span>
+<span class="font-display text-4xl lg:text-5xl font-normal text-ink">8 × 3 <span class="text-xl">m</span></span>
+</div>
+<div class="p-6 md:p-8 flex flex-col justify-between">
+<span class="font-mono text-[11px] uppercase tracking-wider text-secondaryTxt block mb-2">Elevación</span>
+<span class="font-display text-4xl lg:text-5xl font-normal text-ink">1,5 <span class="text-xl">m</span></span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: AlcanceProgramaMetricas -->
+<!-- BEGIN: ConexionesInteractivas -->
+<section class="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6" id="conexiones">
+<div class="max-w-[1320px] mx-auto">
+<!-- Título -->
+<div class="mb-12">
+<span class="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase">06 / CONEXIONES</span>
+<h3 class="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight mt-1">
+            Conectado bajo tierra.
+          </h3>
+</div>
+<!-- Contenedor de Imagen con Pines Amarillos Numerados -->
+<div class="relative w-full bg-tenue border border-borderLine overflow-hidden mb-12">
+<img alt="Corte técnico anotado con conexiones subterráneas" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWKBTjz7C47sD3hKwd2I2N74QrPlxMTXIAHtZeVKD74uDRpX2KgOl1y8sNfRPMSCqN579A8DvFzkS_yMxX5Ez3pjcgNRH7lEGtVGCVJTaLeMNt9WCmNGW37qSeU4-EbyzPjYJmngKDck3q6d9EgielVh0NsxCM-YadnrlUScSlWHPMP01ZkJ2mKNwSfvbmPsir41ZT7N5PvnVSH7Tr3sph0xGrJKZmioHINikSrY8Eci5f8MW_kPu3"/>
+<!-- Chip de Render -->
+<div class="absolute top-4 right-4 z-20">
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<!-- PIN 01: Sobre el poste y caja de llegada a la izquierda -->
+<div class="absolute top-[70%] left-[15%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-7 h-7 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full pin-pulse cursor-pointer border border-ink">
+              01
+            </div>
+</div>
+<!-- PIN 02: Sobre los ductos subterráneos que suben a MT -->
+<div class="absolute top-[68%] left-[24%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-7 h-7 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full pin-pulse cursor-pointer border border-ink">
+              02
+            </div>
+</div>
+<!-- PIN 03: Sobre los pedestales de concreto centrales -->
+<div class="absolute top-[82%] left-[48%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-7 h-7 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full pin-pulse cursor-pointer border border-ink">
+              03
+            </div>
+</div>
+<!-- PIN 04: Sobre la canaleta vertical de bajada de BT a la derecha -->
+<div class="absolute top-[60%] left-[80%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-7 h-7 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full pin-pulse cursor-pointer border border-ink">
+              04
+            </div>
+</div>
+<!-- PIN 05: Sobre la caja CS276-1 de la derecha a ras de terreno -->
+<div class="absolute top-[76%] left-[88%] -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center">
+<div class="w-7 h-7 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full pin-pulse cursor-pointer border border-ink">
+              05
+            </div>
+</div>
+</div>
+<!-- Leyenda Técnica Detallada -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+<div class="flex items-start gap-4 p-4 border border-borderLine bg-white">
+<span class="w-6 h-6 rounded-full bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-ink">01</span>
+<div>
+<h5 class="font-mono text-xs uppercase font-bold text-ink">Poste y caja CS276-1</h5>
+<p class="font-sans text-xs text-secondaryTxt mt-1 leading-relaxed">
+                Llegada de la red al pie del poste, a la izquierda del shelter; acometida primaria protegida.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border border-borderLine bg-white">
+<span class="w-6 h-6 rounded-full bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-ink">02</span>
+<div>
+<h5 class="font-mono text-xs uppercase font-bold text-ink">Ductos de media tensión</h5>
+<p class="font-sans text-xs text-secondaryTxt mt-1 leading-relaxed">
+                Enterrados bajo gravilla, afloran bajo el extremo izquierdo directamente en la sala de MT.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border border-borderLine bg-white">
+<span class="w-6 h-6 rounded-full bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-ink">03</span>
+<div>
+<h5 class="font-mono text-xs uppercase font-bold text-ink">Pedestales de concreto</h5>
+<p class="font-sans text-xs text-secondaryTxt mt-1 leading-relaxed">
+                Soportan la estructura metálica elevada 1,5 m minimizando la compactación del suelo natural.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border border-borderLine bg-white">
+<span class="w-6 h-6 rounded-full bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-ink">04</span>
+<div>
+<h5 class="font-mono text-xs uppercase font-bold text-ink">Canaleta vertical de BT</h5>
+<p class="font-sans text-xs text-secondaryTxt mt-1 leading-relaxed">
+                Baja desde el piso de la sala de baja tensión acoplada limpiamente a la subestructura metálica.
+              </p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-4 border border-borderLine bg-white">
+<span class="w-6 h-6 rounded-full bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center shrink-0 border border-ink">05</span>
+<div>
+<h5 class="font-mono text-xs uppercase font-bold text-ink">Caja CS276-1 de BT</h5>
+<p class="font-sans text-xs text-secondaryTxt mt-1 leading-relaxed">
+                Ubicada en el costado derecho, dispuesta a ras del terreno para salida hacia usuarios finales.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ConexionesInteractivas -->
+<!-- BEGIN: RecorridoInstalacion -->
+<section class="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6">
+<div class="max-w-[1320px] mx-auto">
+<div class="mb-14">
+<span class="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase">07 / RECORRIDO</span>
+<h3 class="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight mt-1">
+            Recorrido por la instalación.
+          </h3>
+</div>
+<!-- 3 Tarjetas Verticales Altas Estilo MONO -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Recorrido 1 -->
+<div class="border border-borderLine bg-white p-4 flex flex-col justify-between group">
+<div class="relative w-full h-[420px] bg-tenue border border-borderLine overflow-hidden mb-4">
+<img alt="Recorrido transversal" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDA0ekx85wJQQNgaqlJiOwJomfWK9VaehTq3UmDV9OFTILzo92DPqV4hcdjb90YKUN5F1L50eTpKYOohfqPba97FxPLoZTR1uSQasIH2MNsirpWNF7Myfhyraxrsp6kCxsvh9NmVt_YUTWeVkkHNns51yDiK5jB5ZcAgDBioNAFtlMZuoR2lVv_lErLVy-D90zqi3c2vO2JslfljpZrEv2Hk6q3kqOHiCP1321rj3YtLbjaauFLnbF"/>
+<div class="absolute top-3 right-3"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-10 h-10 rounded-full bg-ink/75 backdrop-blur-sm text-white flex items-center justify-center border border-white/20">
+<svg class="w-4 h-4 ml-0.5 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</div>
+</div>
+</div>
+<div>
+<span class="font-mono text-[10px] text-secondaryTxt uppercase">01 / SECUENCIA</span>
+<h4 class="font-display text-xl font-normal text-ink mt-1">Recorrido lateral</h4>
+<p class="font-sans text-xs text-secondaryTxt mt-2 leading-relaxed">
+                De la acometida de media tensión a la salida de baja tensión;
+              </p>
+</div>
+</div>
+<!-- Recorrido 2 -->
+<div class="border border-borderLine bg-white p-4 flex flex-col justify-between group">
+<div class="relative w-full h-[420px] bg-tenue border border-borderLine overflow-hidden mb-4">
+<img alt="Plataforma de llegada" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX_KLN63LK0od8Ee8uRTM8eybOPZ7-hzoImAmY01pL6rYsp7Tbf4WkaRuIbx3qJ4j7rSItQJByfJQZ8dD4DbdisQePxt8Atda9Hwr6snzBwnzgcPzCS9X-eKSUAUIJfW-WPpsXYTFExUgsnn3eMO7fUDW-wj2xY4E5Y22UTdHhps6-k1E5YxR3WRzg2a8X9kyBLwhmulDquLFEVgd11ycvzf0Spqoux8eGa0QTrYIztLvQwSFnLVp2"/>
+<div class="absolute top-3 right-3"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-10 h-10 rounded-full bg-ink/75 backdrop-blur-sm text-white flex items-center justify-center border border-white/20">
+<svg class="w-4 h-4 ml-0.5 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</div>
+</div>
+</div>
+<div>
+<span class="font-mono text-[10px] text-secondaryTxt uppercase">02 / ACCESO</span>
+<h4 class="font-display text-xl font-normal text-ink mt-1">Llegada</h4>
+<p class="font-sans text-xs text-secondaryTxt mt-2 leading-relaxed">
+                Plataforma de grating negro de 8 m con barandas amarillas y escalera paralela a la fachada;
+              </p>
+</div>
+</div>
+<!-- Recorrido 3 -->
+<div class="border border-borderLine bg-white p-4 flex flex-col justify-between group">
+<div class="relative w-full h-[420px] bg-tenue border border-borderLine overflow-hidden mb-4">
+<img alt="Sala de baja tensión" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoWMcy13yOtl-N9HZTxD0LEs4oMOcOzfAJXjy38w3f8KHF9qFT263TiK6L1B6I97TIAX-mviu_FGs_CkwDnVG1nbOuFntBmgAdbxokOhSHjbTGlv0VnFwYZvRHS_Q-rIAh7JgUAavYevf0h9w5D7MGjchOQOitCiDt6bms6jTUGR_MyVDaMU3SQAUhq_fU4hF55z-qFoAtKIgODPwicEA67FwCTiGINByUE6VXDo_38WphFVbtJEtA"/>
+<div class="absolute top-3 right-3"><span class="technical-chip">RENDER CONCEPTUAL</span></div>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="w-10 h-10 rounded-full bg-ink/75 backdrop-blur-sm text-white flex items-center justify-center border border-white/20">
+<svg class="w-4 h-4 ml-0.5 fill-current" viewbox="0 0 24 24"><path d="M8 5v14l11-7z"></path></svg>
+</div>
+</div>
+</div>
+<div>
+<span class="font-mono text-[10px] text-secondaryTxt uppercase">03 / OPERACIÓN</span>
+<h4 class="font-display text-xl font-normal text-ink mt-1">Sala de baja tensión</h4>
+<p class="font-sans text-xs text-secondaryTxt mt-2 leading-relaxed">
+                Cuatro tableros con puerta doble y puerta de personal para maniobras seguras.
+              </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: RecorridoInstalacion -->
+<!-- BEGIN: DespliegueSitios -->
+<section class="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6">
+<div class="max-w-[1320px] mx-auto text-center">
+<span class="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase">08 / DESPLIEGUE</span>
+<h3 class="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight mt-2 mb-4">
+          Mismo shelter. Distinto páramo.
+        </h3>
+<p class="font-sans text-secondaryTxt text-sm md:text-base max-w-2xl mx-auto mb-12">
+          Los 19 shelters son idénticos y cada uno se instala en un sitio distinto. Lo que cambia es el entorno.
+        </p>
+<!-- Fila Interactiva de Chips Píldora -->
+<div class="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto mb-12" data-purpose="shelter-chips">
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-01</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-02</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-03</span>
+<!-- Chip Activo Resaltado S-04 -->
+<span class="font-mono text-xs px-3.5 py-1.5 bg-ink text-white font-bold border border-ink cursor-pointer">S-04 · CHINGAZA CENTRAL</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-05</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-06</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-07</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-08</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-09</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-10</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-11</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-12</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-13</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-14</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-15</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-16</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-17</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-18</span>
+<span class="font-mono text-xs px-3.5 py-1.5 border border-borderLine text-secondaryTxt hover:border-ink cursor-pointer">S-19</span>
+</div>
+<!-- Botón Píldora -->
+<button class="font-mono text-xs uppercase px-8 py-3.5 bg-ink text-white rounded-full hover:bg-black transition-colors">
+          Ver los 19 sitios
+        </button>
+</div>
+</section>
+<!-- END: DespliegueSitios -->
+<!-- BEGIN: EntornoFull -->
+<section class="relative w-full min-h-[85vh] border-b border-borderLine bg-ink overflow-hidden flex flex-col justify-between p-8 md:p-16" id="entorno">
+<img alt="Shelter integrado en el páramo con frailejones" class="absolute inset-0 w-full h-full object-cover brightness-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCByrh8gD1Si7wVw5p6xJ7zGqFpz8JqGE4o5mJ-0_mqL_TqcriNArmN_YFKcAVx2n1AjKEVeakL6rvvHaZZA3FtnHaoO91y4n30TIW9yef9jYcMx0NEU2mgm5ZCRt-m2H-8Efw8pfdl3dFR8CUKep8gvzo7vu2vLfWWM6PJGSBY-Vxe-Mwu0YnMJ74CWyVt8XF-ntihaqniRcrN2_A8V2dSCvBVECphkSnNLY0rrlO9ZHQFZ-2A9DEo"/>
+<div class="absolute inset-0 bg-ink/50"></div>
+<!-- Chip Técnico -->
+<div class="relative z-10 self-end">
+<span class="technical-chip">RENDER CONCEPTUAL</span>
+</div>
+<!-- Texto Central de Impacto -->
+<div class="relative z-10 max-w-4xl mx-auto text-center my-auto py-12">
+<span class="font-mono text-xs font-semibold tracking-widest text-white/80 uppercase block mb-3">09 / ENTORNO</span>
+<h2 class="font-display text-4xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-tight">
+          Huella mínima. Páramo intacto.
+        </h2>
+</div>
+<!-- 4 Puntos Técnicos en Grid Limpio -->
+<div class="relative z-10 max-w-[1320px] w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-ink/80 backdrop-blur-md p-5 border border-white/20 text-white">
+<span class="font-mono text-[10px] text-accentYellow block mb-1">01 / DRENAJE</span>
+<p class="font-sans text-xs leading-relaxed text-white/90">
+            Explanada de gravilla del tamaño justo, con cunetas de drenaje;
+          </p>
+</div>
+<div class="bg-ink/80 backdrop-blur-md p-5 border border-white/20 text-white">
+<span class="font-mono text-[10px] text-accentYellow block mb-1">02 / ESTRUCTURA</span>
+<p class="font-sans text-xs leading-relaxed text-white/90">
+            Estructura elevada 1,5 m sobre pedestales de concreto;
+          </p>
+</div>
+<div class="bg-ink/80 backdrop-blur-md p-5 border border-white/20 text-white">
+<span class="font-mono text-[10px] text-accentYellow block mb-1">03 / CANALIZACIONES</span>
+<p class="font-sans text-xs leading-relaxed text-white/90">
+            Ductos de media tensión enterrados y cajas a ras del terreno;
+          </p>
+</div>
+<div class="bg-ink/80 backdrop-blur-md p-5 border border-white/20 text-white">
+<span class="font-mono text-[10px] text-accentYellow block mb-1">04 / CONSERVACIÓN</span>
+<p class="font-sans text-xs leading-relaxed text-white/90">
+            Fuera de la explanada, el páramo queda intacto.
+          </p>
+</div>
+</div>
+</section>
+<!-- END: EntornoFull -->
+</main>
+<!-- BEGIN: PieDePagina -->
+<footer class="w-full bg-white border-t border-borderLine py-20 px-6" id="contacto">
+<div class="max-w-[1320px] mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-borderLine">
+<!-- Identidad -->
+<div class="md:col-span-4 space-y-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 bg-ink inline-block"></span>
+<span class="font-mono text-sm font-bold tracking-widest text-ink uppercase">SEM INGENIERÍA S.A.S.</span>
+</div>
+<p class="font-display text-xl text-ink font-light max-w-xs">
+            Ingeniería a la altura del páramo.
+          </p>
+<div class="pt-2">
+<span class="font-mono text-[10px] text-secondaryTxt uppercase block">ESTÁNDAR MODULAR DE ALTA MONTAÑA</span>
+</div>
+</div>
+<!-- Columna 1: Programa -->
+<div class="md:col-span-3 space-y-3 font-mono text-xs">
+<span class="font-bold text-ink uppercase tracking-wider block">Programa</span>
+<ul class="space-y-2 text-secondaryTxt">
+<li>Shelters S-01 a S-19</li>
+<li>Capacidad 11,97 MVA</li>
+<li>Chingaza (Cundinamarca - Meta)</li>
+<li>Monitoreo &amp; Telecontrol</li>
+</ul>
+</div>
+<!-- Columna 2: Estándar -->
+<div class="md:col-span-3 space-y-3 font-mono text-xs">
+<span class="font-bold text-ink uppercase tracking-wider block">Estándar</span>
+<ul class="space-y-2 text-secondaryTxt">
+<li>Arquitectura modular 8 × 3 m</li>
+<li>Media tensión 12 kV AIS</li>
+<li>Transformación 630 kVA</li>
+<li>Baja tensión &amp; Tableros</li>
+</ul>
+</div>
+<!-- Columna 3: Contacto -->
+<div class="md:col-span-2 space-y-3 font-mono text-xs">
+<span class="font-bold text-ink uppercase tracking-wider block">Contacto</span>
+<div class="space-y-2 text-secondaryTxt">
+<p>SEM Ingeniería S.A.S.</p>
+<p>Bogotá D.C., Colombia</p>
+<p><a class="text-ink underline" href="mailto:info@sem.com.co">info@sem.com.co</a></p>
+</div>
+</div>
+</div>
+<!-- Sub-pie inferior -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-secondaryTxt">
+<div>
+          © 2026 SEM Ingeniería S.A.S. Todos los derechos reservados.
+        </div>
+<div class="tracking-widest uppercase text-ink font-semibold">
+          PARQUE NACIONAL NATURAL CHINGAZA
+        </div>
+</div>
+</div>
+</footer>
+<!-- END: PieDePagina -->
+</body></html>

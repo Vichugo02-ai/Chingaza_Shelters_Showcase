@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0E1116;
+  --color-tenue: #EEF0F2;
+  --color-borderLine: #D5D9DF;
+  --color-secondaryTxt: #5B6472;
+  --color-accentYellow: #FFC20E;
+  --color-charcoalCard: #1A1E24;
+  --color-surfaceLow: #F2F4F6;
+  --color-surfaceContainer: #ECEEF0;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.technical-chip {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(14, 17, 22, 0.78);
+  backdrop-filter: blur(4px);
+  color: #ffffff;
+  padding: 3px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.technical-chip-light {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+  color: #0e1116;
+  padding: 3px 8px;
+  border: 1px solid #d5d9df;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pin-pulse {
+  box-shadow: 0 0 0 0 rgba(255, 194, 14, 0.7);
+  animation: pulse-yellow 2s infinite;
+}
+
+@keyframes pulse-yellow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 14, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(255, 194, 14, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 14, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pin-pulse {
+    animation: none;
+  }
+}

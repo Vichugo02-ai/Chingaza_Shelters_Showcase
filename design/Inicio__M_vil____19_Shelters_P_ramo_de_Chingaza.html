@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-secondary":"#ffffff","on-tertiary-container":"#a77d00","on-primary":"#ffffff","on-secondary-fixed":"#131c28","surface-container":"#eceef0","tertiary-fixed-dim":"#f9bd00","primary-fixed":"#e1e2e9","on-primary-container":"#81848a","tertiary-container":"#251a00","tertiary-fixed":"#ffdf9d","technical-yellow":"#FFC20E","on-secondary-fixed-variant":"#3e4755","primary-fixed-dim":"#c4c6cd","error":"#ba1a1a","border-hairline":"#D5D9DF","secondary":"#565f6d","on-secondary-container":"#5c6573","secondary-fixed":"#dae3f4","surface-container-highest":"#e1e3e5","inverse-primary":"#c4c6cd","surface-container-high":"#e6e8ea","on-error":"#ffffff","surface-variant":"#e1e3e5","on-background":"#191c1e","on-error-container":"#93000a","slate-muted":"#5B6472","pure-white":"#FFFFFF","on-primary-fixed-variant":"#44474d","on-surface-variant":"#45474b","on-tertiary":"#ffffff","inverse-surface":"#2d3133","primary-container":"#191c21","secondary-fixed-dim":"#bec7d7","outline":"#76777b","surface-tint":"#5c5e65","on-tertiary-fixed":"#251a00","inverse-on-surface":"#eff1f3","ink-black":"#0E1116","surface":"#f8f9fb","primary":"#000000","outline-variant":"#c6c6cb","on-surface":"#191c1e","surface-container-lowest":"#ffffff","secondary-container":"#dae3f4","on-primary-fixed":"#191c21","tertiary":"#000000","error-container":"#ffdad6","surface-container-low":"#f2f4f6","surface-dim":"#d8dadc","surface-bright":"#f8f9fb","on-tertiary-fixed-variant":"#5b4300","background":"#f8f9fb"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-2xl":"4rem","gutter":"1.5rem","margin":"3rem","gutter-mobile":"1rem","space-xs":"0.25rem","space-md":"1rem","space-lg":"1.5rem","space-sm":"0.5rem","space-3xl":"6rem","margin-mobile":"1.25rem","space-xl":"2.5rem"},"fontFamily":{"body-sm":["Space Grotesk"],"headline-lg-mobile":["Space Grotesk"],"label-lg":["JetBrains Mono"],"label-sm":["JetBrains Mono"],"headline-lg":["Space Grotesk"],"label-md":["JetBrains Mono"],"headline-sm":["Space Grotesk"],"headline-xl":["Space Grotesk"],"headline-md":["Space Grotesk"],"headline-xl-mobile":["Space Grotesk"],"body-md":["Space Grotesk"],"body-lg":["Space Grotesk"]},"fontSize":{"body-sm":["0.8125rem",{"lineHeight":"1.25rem","letterSpacing":"0.01em","fontWeight":"400"}],"headline-lg-mobile":["1.75rem",{"lineHeight":"2rem","letterSpacing":"-0.01em","fontWeight":"600"}],"label-lg":["0.875rem",{"lineHeight":"1.25rem","letterSpacing":"0.08em","fontWeight":"500"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.12em","fontWeight":"400"}],"headline-lg":["2.75rem",{"lineHeight":"3rem","letterSpacing":"-0.02em","fontWeight":"600"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.1em","fontWeight":"500"}],"headline-sm":["1.25rem",{"lineHeight":"1.625rem","letterSpacing":"0em","fontWeight":"500"}],"headline-xl":["4rem",{"lineHeight":"4.25rem","letterSpacing":"-0.03em","fontWeight":"700"}],"headline-md":["1.75rem",{"lineHeight":"2.125rem","letterSpacing":"-0.01em","fontWeight":"500"}],"headline-xl-mobile":["2.25rem",{"lineHeight":"2.5rem","letterSpacing":"-0.02em","fontWeight":"700"}],"body-md":["0.9375rem",{"lineHeight":"1.5rem","letterSpacing":"0em","fontWeight":"400"}],"body-lg":["1.125rem",{"lineHeight":"1.75rem","letterSpacing":"-0.005em","fontWeight":"400"}]}}}}</script></head><body class="bg-pure-white font-body-md text-ink-black flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-pure-white/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin-mobile flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-6 h-6 bg-ink-black flex items-center justify-center"><span class="font-label-sm text-label-sm text-pure-white font-bold">S</span></div><span class="font-label-md text-label-md tracking-widest uppercase text-ink-black font-semibold">SEM INGENIERÍA</span></div><div class="flex items-center gap-space-xs"><button aria-label="Menú" class="w-11 h-11 flex items-center justify-center text-ink-black hover:bg-ink-black hover:text-pure-white transition-colors"><span class="material-symbols-outlined">menu</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-20 bg-pure-white flex-1"><div class="flex flex-col w-full">
+<!-- 1. PORTADA -->
+<section class="relative w-full h-[540px] bg-surface-container overflow-hidden flex flex-col justify-between p-margin-mobile">
+<img alt="Vista maestra del shelter en el Páramo de Chingaza" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABRPquwVCUpoWwXY9lTL-KbGTy7Q-r5UbpfG9tmUxXFegDzUWG3ZTHlQmhQJ1dQeTbbBQMj01U3heYN3dr97nhaBP0mhrCxclVib9j1QYPNc3xGqEgAWq9fIczfgaJOIG7ykLrCWVkcARhGc5Mc2Nj1jTnABQu-N0Mqclc7huPBOhlzvQ3vfkI9n4D4m-zjw_XG1_qnRWZfhoyXE-HIQY9bBOIsc5fpslLKyYAqQjEN23O1Xu9ayen"/>
+<div class="absolute inset-0 bg-gradient-to-b from-pure-white/40 via-transparent to-ink-black/85"></div>
+<div class="relative z-10 flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 bg-pure-white/90 backdrop-blur-sm px-2.5 py-1 font-label-sm text-label-sm uppercase text-ink-black">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+        RENDER CONCEPTUAL
+      </span>
+<span class="font-label-sm text-label-sm uppercase text-ink-black bg-pure-white/90 backdrop-blur-sm px-2.5 py-1">
+        ALT. 3.420 M
+      </span>
+</div>
+<div class="relative z-10 flex flex-col gap-space-sm mt-auto">
+<h1 class="font-headline-xl-mobile text-headline-xl-mobile tracking-tighter text-ink-black bg-pure-white/90 backdrop-blur-sm px-3 py-1.5 w-fit">
+        CHINGAZA
+      </h1>
+<p class="font-body-lg text-body-lg text-pure-white max-w-[300px]">
+        19 shelters. Un programa de infraestructura eléctrica.
+      </p>
+<div class="pt-space-xs">
+<span class="font-label-sm text-label-sm uppercase text-pure-white/80 tracking-widest block">
+          SEM INGENIERÍA · PARQUE NACIONAL NATURAL CHINGAZA · CUNDINAMARCA Y META
+        </span>
+</div>
+</div>
+</section>
+<!-- 2. 01 / EL PROYECTO -->
+<section class="w-full bg-pure-white px-margin-mobile py-space-2xl flex flex-col items-center text-center gap-space-md">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">01 / EL PROYECTO</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-ink-black max-w-[320px]">
+      Energía donde nace el agua.
+    </h2>
+</section>
+<!-- 3. 02 / EL ESTÁNDAR -->
+<section class="w-full bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col items-center text-center gap-space-sm">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">02 / EL ESTÁNDAR</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-ink-black">
+        Un estándar. Todas sus caras.
+      </h2>
+<p class="font-body-md text-body-md text-slate-muted max-w-[330px]">
+        Un mismo módulo prefabricado, replicable en 19 puntos de alta montaña con tolerancia cero al entorno.
+      </p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Vista 1 -->
+<div class="bg-pure-white flex flex-col shadow-sm">
+<div class="px-space-md py-space-sm flex items-center justify-between bg-surface-container">
+<span class="font-label-sm text-label-sm uppercase text-ink-black">VISTA 01 // CORTE LONGITUDINAL</span>
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">1:50</span>
+</div>
+<div class="relative w-full aspect-[16/9] bg-surface-container-high overflow-hidden">
+<img alt="Corte longitudinal del shelter" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzqKGCeXSTsj5P-Nt69UHCxamFpGS30Wa9KwpNBiFANQKN3Bb2_o9F8sxbyuOga-ygeBLja5PhqjcpAiT_lNZ0udmQjbHXqYeOECby2h2iPJ9ShynpWSpbQCKFm7i2kQtsByFdHpO_x3Vux6eB38qhSJP0aM7MMb5kAtJk3TKuBT3hXbkHF72MFmix89L5xtR_73xDgwv65HFBKoXbwKvpLSbO9pZPlk_Sq-7qYhp8NTWTGwMrHsmg"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+            RENDER CONCEPTUAL
+          </span>
+</div>
+</div>
+<!-- Vista 2 -->
+<div class="bg-pure-white flex flex-col shadow-sm">
+<div class="px-space-md py-space-sm flex items-center justify-between bg-surface-container">
+<span class="font-label-sm text-label-sm uppercase text-ink-black">VISTA 02 // CENITAL SIN TECHO</span>
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">8 × 3 M</span>
+</div>
+<div class="relative w-full aspect-[16/9] bg-surface-container-high overflow-hidden">
+<img alt="Vista cenital sin techo del shelter" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqKgNYf_QsGFC7N8FuC_dt0qq4jNbLVyf7nZkzW1WW_mswRjZqKSDMnW34PQra7FNUd4QAijg2pHfY2sbHMezLH4fAQKg7q-PRbOLtCkVjt7KTwI6kAiUNzJ9_uTccZu2lrCMKkn23AuXrOccsJaeHCH7ybMi_m1Wmznxl8QuiZ5Aoh8NqGotxE3Drg0F4rvb4vZePRMsqZii7g6KV-ig6WVkAaKoFFGKGrZ3g485JHGWgxb9i40yZ"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+            RENDER CONCEPTUAL
+          </span>
+</div>
+</div>
+<!-- Vista 3 -->
+<div class="bg-pure-white flex flex-col shadow-sm">
+<div class="px-space-md py-space-sm flex items-center justify-between bg-surface-container">
+<span class="font-label-sm text-label-sm uppercase text-ink-black">VISTA 03 // CONJUNTO ARQUITECTÓNICO</span>
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">ELEV. +1,5 M</span>
+</div>
+<div class="relative w-full aspect-[16/9] bg-surface-container-high overflow-hidden">
+<img alt="Corte longitudinal arquitectónico del conjunto" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDLfMTEyK22WTy1YavWWMHX5w4zu__28zdXHt93LQQ2PcZFVLq_gSEZ2HeVFSjQ6JXRiklh71Trtw6Yjjmx347dmuP3nP3nPNztAy28E2br2GZXx0wJ66ZkjlabmCkOYU2KB0-_aQEvJpqot7eRW8yGDG1X9NOKMLfhBm552eenkjKmd7Cy8l46dE3KxwWuFTSHBSE3rFPW0Sm6C59MJc2iTR-m2t4V6v_nfVxYrUV39APVj0hsiTo"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+            RENDER CONCEPTUAL
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. 03 / ARQUITECTURA -->
+<section class="relative w-full h-[320px] bg-ink-black overflow-hidden flex flex-col items-center justify-center p-margin-mobile text-center">
+<img alt="Arquitectura de media tensión en páramo" class="absolute inset-0 w-full h-full object-cover opacity-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABRPquwVCUpoWwXY9lTL-KbGTy7Q-r5UbpfG9tmUxXFegDzUWG3ZTHlQmhQJ1dQeTbbBQMj01U3heYN3dr97nhaBP0mhrCxclVib9j1QYPNc3xGqEgAWq9fIczfgaJOIG7ykLrCWVkcARhGc5Mc2Nj1jTnABQu-N0Mqclc7huPBOhlzvQ3vfkI9n4D4m-zjw_XG1_qnRWZfhoyXE-HIQY9bBOIsc5fpslLKyYAqQjEN23O1Xu9ayen"/>
+<div class="absolute inset-0 bg-ink-black/45"></div>
+<div class="relative z-10 flex flex-col items-center gap-space-sm">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-pure-white/90">03 / ARQUITECTURA</span>
+</div>
+<h2 class="font-headline-xl-mobile text-headline-xl-mobile text-pure-white">
+        Media tensión.
+      </h2>
+</div>
+<span class="absolute bottom-3 left-3 z-10 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+      RENDER CONCEPTUAL
+    </span>
+</section>
+<!-- 5. SECCIÓN NEGRA -->
+<section class="w-full bg-ink-black px-margin-mobile py-space-xl">
+<p class="font-headline-sm text-headline-sm text-pure-white leading-relaxed">
+      Media tensión, transformación y baja tensión en un mismo volumen elevado, con acometida enterrada desde el poste de llegada.
+    </p>
+</section>
+<!-- 6. 04 / SECCIONES -->
+<section class="w-full bg-ink-black px-margin-mobile pb-space-2xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">04 / SECCIONES</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-pure-white">
+        Cada sección, a la vista.
+      </h2>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Tarjeta 01 -->
+<div class="bg-primary-container flex flex-col">
+<div class="px-space-md py-space-sm flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-pure-white">01 // MEDIA TENSIÓN</span>
+<span class="font-label-sm text-label-sm uppercase text-technical-yellow">12 kV</span>
+</div>
+<div class="relative w-full aspect-[4/3] bg-ink-black overflow-hidden">
+<img alt="Corte transversal media tensión" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCg0S_WRLmZ_2b6RxCBZK9qpk6ao3w45guDVAvXwJHQfKNxbYO_GS2XupI4LAdXgST4YQuxvQksv-rOOBX6IXnVUUnR3XfB-Nz0OT8pgD7n0Zd-vJFvdsPK1y35qABTX3mp8q8Xc9ZzW0NPQpZVELN5oB74-UHsexjlu64RP8-55qgWDnoHA6gKNCIvRqOlrCbpnYZTcMe5qolhwAWodchJPEZtWgNsCBEaaG5lKHdA7hhEMJyTsFHl"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+            RENDER CONCEPTUAL
+          </span>
+</div>
+</div>
+<!-- Tarjeta 02 -->
+<div class="bg-primary-container flex flex-col">
+<div class="px-space-md py-space-sm flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-pure-white">02 // TRANSFORMADOR</span>
+<span class="font-label-sm text-label-sm uppercase text-technical-yellow">630 kVA</span>
+</div>
+<div class="relative w-full aspect-[4/3] bg-ink-black overflow-hidden">
+<img alt="Corte transversal transformador" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDINVlehnqPdxFZgLI_6EOTMZaQqo4aYC8PnmLCrP19sChafyfv5NI-Nv8P34VWSr5AR-okSfjCrOiSLcB31qicEqYKc-f8ydscjoaM-nmH80o0Kc_gVMcu5iTUiv-0m7uXAFryfPIHZyQxl90n63vBvcPBm1LZfD7z_Ow6WczoM1UtbewBv8-b8Dwa8eDvpXIlERax3cexo6D8pYahVPj1FR0axWJmscJ6qhbOXBamqo7RfJO-NaGr"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+            RENDER CONCEPTUAL
+          </span>
+</div>
+</div>
+<!-- Tarjeta 03 -->
+<div class="bg-primary-container flex flex-col">
+<div class="px-space-md py-space-sm flex items-center justify-between">
+<span class="font-label-md text-label-md uppercase text-pure-white">03 // BAJA TENSIÓN</span>
+<span class="font-label-sm text-label-sm uppercase text-technical-yellow">440 / 220 V</span>
+</div>
+<div class="relative w-full aspect-[4/3] bg-ink-black overflow-hidden">
+<img alt="Corte transversal baja tensión" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW3QMAbh8lQ7cBBbICHphU4uEtR-KH18ZgLygyrIlnxJvvc7OErttJ2vYlZ5NlFohAKkhFQziasK5vSjvxyqTaIWK-NYKsVMSOG1qly3DANgsMGGtwdJw2jN7oHruXkcglGaSfmUAo2XP24m86AOoyxPQ_3_5R6ma-H74zyvfZZvE2uXTpyKYh0cwG6FEQfU2lUB0rCq5ASJNxVoiUIBopgc9kIRqeYu37wcMTFkmHbMk4dGlXxXKC"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+            RENDER CONCEPTUAL
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- 7. 05 / ALCANCE DEL PROGRAMA -->
+<section class="w-full bg-pure-white flex flex-col">
+<div class="px-margin-mobile pt-space-xl pb-space-md flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">05 / ALCANCE DEL PROGRAMA</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-ink-black">
+        Vuelo de reconocimiento.
+      </h2>
+</div>
+<!-- Video del vuelo de dron -->
+<div class="relative w-full aspect-[16/9] bg-ink-black overflow-hidden">
+<img alt="Vuelo de dron sobre el shelter en el páramo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAk4yCNLdYpRqemS24EY4QfLHEslxHbfRO6GivElcE392zPTcHBNF6DZV2rBA-ER-dCi0OtK58_L8yVFCR7w1HByB55DBnsjbP4u0ZSG0O3vDSKIuwZSrTQefp0B2Qhsew65Ke9zXDDRCqg9knwXkhLdPN4Zu-lzHhWx_gHtVqxuh08s-VEqwmf0DXFzAWuV2xTAyJMKnpPwiuCE3aSIRlCeaYk-LbB0QfuNMl-KzyVtCBGH310uhno"/>
+<div class="absolute inset-0 bg-ink-black/20 flex items-center justify-center">
+<button aria-label="Reproducir vuelo de dron" class="w-14 h-14 bg-ink-black/85 text-pure-white flex items-center justify-center hover:bg-technical-yellow hover:text-ink-black transition-colors" type="button">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<span class="absolute top-3 left-3 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+        DRON // 00:42
+      </span>
+<span class="absolute bottom-3 left-3 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+        RENDER CONCEPTUAL
+      </span>
+</div>
+<!-- Banda blanca de cifras en DOS COLUMNAS -->
+<div class="w-full bg-pure-white px-margin-mobile py-space-xl grid grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">SHELTERS</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-ink-black">19</span>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">CAPACIDAD TOTAL</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-ink-black">11,97 MVA</span>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">POR SHELTER</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">630 kVA</span>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">MEDIA TENSIÓN</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">12 kV</span>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">PLANTA</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">8 × 3 m</span>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">ELEVACIÓN</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">1,5 m</span>
+</div>
+</div>
+</section>
+<!-- 8. 06 / CONEXIONES -->
+<section class="w-full bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">06 / CONEXIONES</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-ink-black">
+        Conectado bajo tierra.
+      </h2>
+</div>
+<!-- Imagen con 5 marcadores amarillos numerados -->
+<div class="relative w-full aspect-[16/9] bg-surface-container overflow-hidden">
+<img alt="Esquema de conexiones subterráneas" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCDLfMTEyK22WTy1YavWWMHX5w4zu__28zdXHt93LQQ2PcZFVLq_gSEZ2HeVFSjQ6JXRiklh71Trtw6Yjjmx347dmuP3nP3nPNztAy28E2br2GZXx0wJ66ZkjlabmCkOYU2KB0-_aQEvJpqot7eRW8yGDG1X9NOKMLfhBm552eenkjKmd7Cy8l46dE3KxwWuFTSHBSE3rFPW0Sm6C59MJc2iTR-m2t4V6v_nfVxYrUV39APVj0hsiTo"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+        RENDER CONCEPTUAL
+      </span>
+<button class="conn-pin absolute top-[22%] left-[12%] w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm transition-transform scale-110" data-conn="1" type="button">1</button>
+<button class="conn-pin absolute top-[68%] left-[26%] w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm transition-transform" data-conn="2" type="button">2</button>
+<button class="conn-pin absolute top-[45%] left-[44%] w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm transition-transform" data-conn="3" type="button">3</button>
+<button class="conn-pin absolute top-[45%] left-[63%] w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm transition-transform" data-conn="4" type="button">4</button>
+<button class="conn-pin absolute top-[45%] left-[82%] w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shadow-sm transition-transform" data-conn="5" type="button">5</button>
+</div>
+<!-- Leyenda en una columna -->
+<div class="flex flex-col gap-space-xs">
+<button class="conn-item text-left bg-ink-black text-pure-white p-space-md flex items-center gap-space-md transition-colors" data-conn="1" type="button">
+<span class="w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0">1</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md uppercase">Poste de llegada</span>
+<span class="font-body-sm text-body-sm opacity-80">Transición aéreo-subterránea en 12 kV.</span>
+</div>
+</button>
+<button class="conn-item text-left bg-pure-white text-ink-black p-space-md flex items-center gap-space-md transition-colors" data-conn="2" type="button">
+<span class="w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0">2</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md uppercase">Banco de ductos enterrado</span>
+<span class="font-body-sm text-body-sm text-slate-muted">Canalización sellada bajo la cota del terreno.</span>
+</div>
+</button>
+<button class="conn-item text-left bg-pure-white text-ink-black p-space-md flex items-center gap-space-md transition-colors" data-conn="3" type="button">
+<span class="w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0">3</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md uppercase">Celdas de media tensión</span>
+<span class="font-body-sm text-body-sm text-slate-muted">Protección y seccionamiento compacto SF6-free.</span>
+</div>
+</button>
+<button class="conn-item text-left bg-pure-white text-ink-black p-space-md flex items-center gap-space-md transition-colors" data-conn="4" type="button">
+<span class="w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0">4</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md uppercase">Transformador 630 kVA</span>
+<span class="font-body-sm text-body-sm text-slate-muted">Bandeja de contención y ventilación pasiva.</span>
+</div>
+</button>
+<button class="conn-item text-left bg-pure-white text-ink-black p-space-md flex items-center gap-space-md transition-colors" data-conn="5" type="button">
+<span class="w-6 h-6 bg-technical-yellow text-ink-black font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0">5</span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md uppercase">Tablero de baja tensión</span>
+<span class="font-body-sm text-body-sm text-slate-muted">Distribución y telemetría remota del sitio.</span>
+</div>
+</button>
+</div>
+</section>
+<!-- 9. 07 / RECORRIDO -->
+<section class="w-full bg-pure-white px-margin-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">07 / RECORRIDO</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-ink-black">
+        Recorrido por la instalación.
+      </h2>
+</div>
+<div class="flex flex-col gap-space-md">
+<div class="bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">01 /</span>
+<span class="material-symbols-outlined text-ink-black text-[20px]">arrow_forward</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-ink-black">Recorrido lateral</h3>
+<p class="font-body-sm text-body-sm text-slate-muted">
+          Pasarela perimetral elevada a 1,5 m sobre micropilotes, sin excavación continua sobre el suelo de páramo.
+        </p>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">02 /</span>
+<span class="material-symbols-outlined text-ink-black text-[20px]">arrow_forward</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-ink-black">Llegada</h3>
+<p class="font-body-sm text-body-sm text-slate-muted">
+          Acceso técnico frontal con plataforma antideslizante y cierre hermético contra neblina y lluvia horizontal.
+        </p>
+</div>
+<div class="bg-surface-container-low p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-slate-muted">03 /</span>
+<span class="material-symbols-outlined text-ink-black text-[20px]">arrow_forward</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-ink-black">Sala de baja tensión</h3>
+<p class="font-body-sm text-body-sm text-slate-muted">
+          Compartimento aislado con iluminación LED de emergencia, medición inteligente y enlace de fibra óptica.
+        </p>
+</div>
+</div>
+</section>
+<!-- 10. 08 / DESPLIEGUE -->
+<section class="w-full bg-surface-container-low px-margin-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">08 / DESPLIEGUE</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-ink-black">
+        Mismo shelter. Distinto páramo.
+      </h2>
+</div>
+<!-- Chips S-01 a S-19 -->
+<div class="flex flex-wrap gap-1.5" id="site-chips">
+<button class="site-chip bg-ink-black text-pure-white px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-01" type="button">S-01</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-02" type="button">S-02</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-03" type="button">S-03</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-04" type="button">S-04</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-05" type="button">S-05</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-06" type="button">S-06</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-07" type="button">S-07</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-08" type="button">S-08</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-09" type="button">S-09</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-10" type="button">S-10</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-11" type="button">S-11</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-12" type="button">S-12</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-13" type="button">S-13</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-14" type="button">S-14</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-15" type="button">S-15</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-16" type="button">S-16</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-17" type="button">S-17</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-18" type="button">S-18</button>
+<button class="site-chip bg-pure-white text-ink-black px-2.5 py-1.5 font-label-sm text-label-sm uppercase transition-colors" data-site="S-19" type="button">S-19</button>
+</div>
+<div class="bg-pure-white p-space-md flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-sm text-label-sm uppercase text-ink-black" id="site-readout">REF: S-01 // CHINGAZA NORTE · 3.420 M</span>
+</div>
+</div>
+<a class="w-full min-h-[48px] bg-ink-black text-pure-white hover:bg-technical-yellow hover:text-ink-black transition-colors flex items-center justify-between px-space-md font-label-md text-label-md uppercase" href="#">
+<span>Ver los 19 sitios</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</section>
+<!-- 11. 09 / ENTORNO -->
+<section class="w-full bg-pure-white px-margin-mobile py-space-xl flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<div class="inline-flex items-center gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow"></span>
+<span class="font-label-md text-label-md uppercase text-slate-muted">09 / ENTORNO</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-ink-black">
+        Huella mínima. Páramo intacto.
+      </h2>
+</div>
+<div class="relative w-full aspect-[16/9] bg-surface-container overflow-hidden">
+<img alt="Shelter integrado en otra ubicación del páramo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZLcP9IV6f-cH_F--YhLud1lFK7NKot_xYzuDHvp7e5agIhLLOqighgdQs64UlOvO7hYn83S9rjN_yzS6D4HDgBaOnhkhiTXdez69InzJCwTgwHlv-osecb3FTeMCvNqJ9u4dnL0KF42qS8D4tA1BYVGZrZGd2buN0wchKmdlygD0-pqXCcm4Hq7I1e2VlRxhRyLN9nxnlJyyqtAyXdaCH0fhM-t5Hjl6k8blJWDFEryDFvXvVUVns"/>
+<span class="absolute bottom-2 left-2 bg-ink-black/85 text-pure-white px-2 py-0.5 font-label-sm text-label-sm uppercase">
+        RENDER CONCEPTUAL
+      </span>
+</div>
+<!-- 4 puntos pequeños -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-container-low p-space-sm flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow mt-1.5 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-ink-black">Cimentación puntual sin losa continua.</span>
+</div>
+<div class="bg-surface-container-low p-space-sm flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow mt-1.5 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-ink-black">Drenaje natural intacto bajo el volumen.</span>
+</div>
+<div class="bg-surface-container-low p-space-sm flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow mt-1.5 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-ink-black">Montaje en seco y desmontaje reversible.</span>
+</div>
+<div class="bg-surface-container-low p-space-sm flex items-start gap-2">
+<span class="w-1.5 h-1.5 bg-technical-yellow mt-1.5 shrink-0"></span>
+<span class="font-body-sm text-body-sm text-ink-black">Sin vertimientos ni ruido operativo.</span>
+</div>
+</div>
+</section>
+</div>
+<script>
+  (function () {
+    var pins = document.querySelectorAll('.conn-pin');
+    var items = document.querySelectorAll('.conn-item');
+
+    function selectConn(id) {
+      pins.forEach(function (p) {
+        if (p.getAttribute('data-conn') === id) {
+          p.classList.add('scale-110');
+        } else {
+          p.classList.remove('scale-110');
+        }
+      });
+      items.forEach(function (el) {
+        if (el.getAttribute('data-conn') === id) {
+          el.classList.remove('bg-pure-white', 'text-ink-black');
+          el.classList.add('bg-ink-black', 'text-pure-white');
+        } else {
+          el.classList.remove('bg-ink-black', 'text-pure-white');
+          el.classList.add('bg-pure-white', 'text-ink-black');
+        }
+      });
+    }
+
+    pins.forEach(function (p) {
+      p.addEventListener('click', function () {
+        selectConn(p.getAttribute('data-conn'));
+      });
+    });
+    items.forEach(function (el) {
+      el.addEventListener('click', function () {
+        selectConn(el.getAttribute('data-conn'));
+      });
+    });
+
+    var chips = document.querySelectorAll('.site-chip');
+    var readout = document.getElementById('site-readout');
+    chips.forEach(function (chip, idx) {
+      chip.addEventListener('click', function () {
+        chips.forEach(function (c) {
+          c.classList.remove('bg-ink-black', 'text-pure-white');
+          c.classList.add('bg-pure-white', 'text-ink-black');
+        });
+        chip.classList.remove('bg-pure-white', 'text-ink-black');
+        chip.classList.add('bg-ink-black', 'text-pure-white');
+        var alt = 3380 + ((idx * 17) % 240);
+        readout.textContent = 'REF: ' + chip.getAttribute('data-site') + ' // CHINGAZA · ' + alt + ' M';
+      });
+    });
+  })();
+</script><footer class="w-full bg-pure-white px-margin-mobile py-space-xl mt-auto flex flex-col gap-space-lg"><div class="flex flex-col gap-space-sm"><div class="flex items-center gap-space-sm"><div class="w-5 h-5 bg-ink-black flex items-center justify-center"><span class="font-label-sm text-label-sm text-pure-white font-bold">S</span></div><span class="font-label-md text-label-md uppercase text-ink-black font-semibold">SEM Ingeniería S.A.S.</span></div><p class="font-body-sm text-body-sm text-slate-muted">Ingeniería a la altura del páramo.</p></div><div class="flex flex-wrap gap-space-lg"><a class="min-h-[44px] flex items-center font-label-sm text-label-sm uppercase text-ink-black hover:text-technical-yellow transition-colors" data-path="inicio" href="#">Programa</a><a class="min-h-[44px] flex items-center font-label-sm text-label-sm uppercase text-ink-black hover:text-technical-yellow transition-colors" data-path="el-estandar" href="#">Estándar</a><a class="min-h-[44px] flex items-center font-label-sm text-label-sm uppercase text-ink-black hover:text-technical-yellow transition-colors" data-path="contacto" href="#">Contacto</a></div><div class="pt-space-md"><span class="font-label-sm text-label-sm text-slate-muted">© 2026 SEM Ingeniería S.A.S.</span></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-pure-white/80 backdrop-blur-xl shadow-[0_-1px_8px_rgba(0,0,0,0.04)]" data-active-classes="text-ink-black font-bold"><div class="flex justify-around items-center h-16 px-margin-mobile"><a aria-current="page" class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px] transition-colors text-ink-black font-bold" data-path="inicio" href="#"><span class="material-symbols-outlined text-[20px]">home</span><span class="font-label-sm text-label-sm uppercase">Inicio</span></a><a class="flex flex-col items-center justify-center gap-1 min-w-[44px] min-h-[44px] text-slate-muted hover:text-ink-black transition-colors" data-path="el-estandar" href="#"><span class="material-symbols-outlined text-[20px]">architecture</span><span class="font-label-sm text-label-sm uppercase">El estándar</span></a></div></nav></body></html>
