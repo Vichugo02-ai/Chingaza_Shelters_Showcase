@@ -83,7 +83,7 @@ export function Footer({
                   onClick={() => onNavigatePage('inicio', 'despliegue')}
                   className="hover:text-ink transition-colors cursor-pointer text-left"
                 >
-                  Shelters S-01 a S-19
+                  19 shelters idénticos
                 </button>
               </li>
               <li>Capacidad 11,97 MVA</li>
@@ -94,7 +94,7 @@ export function Footer({
                   onClick={() => onNavigatePage('inicio', 'conexiones')}
                   className="hover:text-ink transition-colors cursor-pointer text-left"
                 >
-                  Monitoreo &amp; Telecontrol
+                  Conexiones subterráneas
                 </button>
               </li>
             </ul>
@@ -161,7 +161,7 @@ export function Footer({
                   onClick={onOpenContactModal}
                   className="font-mono text-[11px] uppercase px-3 py-1.5 border border-ink text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer"
                 >
-                  Solicitar dossier →
+                  Contacto →
                 </button>
               </div>
             </div>

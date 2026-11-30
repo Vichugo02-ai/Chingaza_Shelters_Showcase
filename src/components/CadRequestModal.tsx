@@ -8,25 +8,16 @@ import {
 
 interface CadRequestModalProps {
   isOpen: boolean;
-  defaultSubject?: 'planos' | 'contacto';
   onClose: () => void;
 }
 
 export function CadRequestModal({
   isOpen,
-  defaultSubject = 'planos',
   onClose,
 }: CadRequestModalProps) {
   const [name, setName] = useState('');
   const [organization, setOrganization] = useState('');
-  const [format, setFormat] = useState<'DWG + PDF' | 'BIM / IFC' | 'Visita Técnica'>(
-    defaultSubject === 'planos' ? 'DWG + PDF' : 'Visita Técnica'
-  );
   const [notes, setNotes] = useState('');
-
-  useEffect(() => {
-    setFormat(defaultSubject === 'planos' ? 'DWG + PDF' : 'Visita Técnica');
-  }, [defaultSubject, isOpen]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -42,7 +33,6 @@ export function CadRequestModal({
   const mailtoHref = buildMailtoHref({
     nombre: name,
     empresa: organization,
-    formato: format,
     mensaje: notes,
   });
 
@@ -56,7 +46,7 @@ export function CadRequestModal({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Solicitud de planos y contacto SEM Ingeniería"
+      aria-label="Contacto SEM Ingeniería S.A.S."
       className="fixed inset-0 z-[70] bg-ink/85 backdrop-blur-sm flex items-center justify-center p-4"
       onClick={onClose}
     >
@@ -70,9 +60,7 @@ export function CadRequestModal({
               {CONTACTO.empresa.toUpperCase()} · MOSQUERA, COLOMBIA
             </span>
             <h3 className="font-display text-2xl font-medium text-ink mt-1">
-              {defaultSubject === 'planos'
-                ? 'Solicitar Planos Constructivos Estándar'
-                : 'Contacto Técnico · Programa Chingaza'}
+              Contacto · Programa Chingaza
             </h3>
           </div>
           <button
@@ -99,7 +87,7 @@ export function CadRequestModal({
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ing. Camilo Restrepo"
+                placeholder="Su nombre"
                 className="w-full px-3.5 py-2.5 border border-borderLine bg-white text-ink font-sans text-sm focus:outline-none focus:border-ink"
               />
             </div>
@@ -115,31 +103,9 @@ export function CadRequestModal({
                 type="text"
                 value={organization}
                 onChange={(e) => setOrganization(e.target.value)}
-                placeholder="Operador de Red / E.S.P."
+                placeholder="Nombre de la empresa"
                 className="w-full px-3.5 py-2.5 border border-borderLine bg-white text-ink font-sans text-sm focus:outline-none focus:border-ink"
               />
-            </div>
-          </div>
-
-          <div>
-            <span className="font-mono text-[11px] uppercase text-secondaryTxt block mb-1.5">
-              Documentación requerida
-            </span>
-            <div className="grid grid-cols-3 gap-2">
-              {(['DWG + PDF', 'BIM / IFC', 'Visita Técnica'] as const).map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => setFormat(opt)}
-                  className={`py-2 px-3 font-mono text-[11px] uppercase border transition-colors cursor-pointer ${
-                    format === opt
-                      ? 'bg-ink text-white border-ink font-semibold'
-                      : 'bg-surfaceLow text-ink border-borderLine hover:border-ink'
-                  }`}
-                >
-                  {opt}
-                </button>
-              ))}
             </div>
           </div>
 
@@ -155,7 +121,7 @@ export function CadRequestModal({
               rows={3}
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="Ej. Detalle de cimentación en pedestales para sitios S-04 y S-08, o unifilar 12 kV / 630 kVA."
+              placeholder="Escriba su consulta sobre el programa de 19 shelters en Chingaza."
               className="w-full px-3.5 py-2.5 border border-borderLine bg-white text-ink font-sans text-sm focus:outline-none focus:border-ink resize-none"
             />
           </div>

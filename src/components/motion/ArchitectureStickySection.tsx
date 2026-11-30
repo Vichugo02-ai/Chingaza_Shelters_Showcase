@@ -80,7 +80,7 @@ function StaticArchitectureFallback({ animate = false }: { animate?: boolean }) 
             Transformación · Baja tensión
           </p>
           <span className="mt-4 font-mono text-xs text-white/80 uppercase tracking-widest max-w-xl block mx-auto">
-            SHELTER ELEVADO AUTÓNOMO · ENTORNO DE PÁRAMO ALTOANDINO
+            SHELTER ELEVADO 1,5 M · ESTRUCTURA METÁLICA Y PEDESTALES DE CONCRETO
           </span>
         </RevealBlock>
       </div>
@@ -275,7 +275,7 @@ function DesktopArchitectureSticky() {
             </div>
 
             <span className="mt-6 font-mono text-xs text-white/80 uppercase tracking-widest max-w-xl">
-              SHELTER ELEVADO AUTÓNOMO · ENTORNO DE PÁRAMO ALTOANDINO
+              SHELTER ELEVADO 1,5 M · ESTRUCTURA METÁLICA Y PEDESTALES DE CONCRETO
             </span>
           </div>
         </motion.div>

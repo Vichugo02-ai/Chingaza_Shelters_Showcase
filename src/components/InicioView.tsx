@@ -7,7 +7,6 @@ import {
   PROGRAM_METRICS,
   CONNECTION_PINS,
   WALKTHROUGH_CARDS,
-  SHELTER_SITES,
   ENVIRONMENT_POINTS,
   type AppPage,
   type RenderAsset,
@@ -59,28 +58,28 @@ const BENTO_RENDERS: RenderAsset[] = [
     id: 'bento-mt',
     fig: "CORTE A-A'",
     title: 'Sec. Transversal: Media Tensión',
-    subtitle: 'Ductos y celdas 12 kV AIS',
+    subtitle: 'Ductos y 4 celdas CHINT 12 kV AIS',
     src: IMAGES.corteMT,
     alt: 'Corte transversal sala de media tensión',
-    notes: '4 celdas CHINT 12 kV aisladas en aire con acometida subterránea protegida.',
+    notes: '4 celdas CHINT 12 kV AIS con ductos de media tensión enterrados desde el poste con caja CS276-1.',
   },
   {
     id: 'bento-tr',
     fig: "CORTE B-B'",
     title: 'Sec. Transversal: Transformador',
-    subtitle: 'Unidad trifásica 630 kVA',
+    subtitle: 'Transformador de 630 kVA',
     src: IMAGES.corteTR,
     alt: 'Corte transversal cámara del transformador',
-    notes: 'Cámara ventilada con mamparas cortafuego y bancada antivibratoria.',
+    notes: 'Transformador de 630 kVA ubicado en el módulo central del shelter.',
   },
   {
     id: 'bento-bt',
     fig: "CORTE C-C'",
     title: 'Sec. Transversal: Baja Tensión',
-    subtitle: 'Distribución y acometida a caja',
+    subtitle: 'Distribución y salida a caja CS276-1',
     src: IMAGES.corteBT,
     alt: 'Corte transversal sala de baja tensión',
-    notes: '4 tableros modulares de 2,0 × 0,8 × 0,8 m con salida por canaleta vertical.',
+    notes: '4 tableros de BT de 2,0 × 0,8 × 0,8 m con puerta doble, puerta de personal y canaleta vertical de BT.',
   },
 ];
 
@@ -92,9 +91,6 @@ export function InicioView({
 
   // Interactive state for Section 06 Connection Pins
   const [activeConnId, setActiveConnId] = useState<string>('01');
-
-  // Interactive state for Section 08 Deployment Sites
-  const [selectedSiteCode, setSelectedSiteCode] = useState<string>('S-04');
 
   // Section 8: Video scale 0.9 -> 1 on scroll entry
   const videoWrapperRef = useRef<HTMLDivElement>(null);
@@ -114,9 +110,6 @@ export function InicioView({
 
   const activePin =
     CONNECTION_PINS.find((p) => p.id === activeConnId) || CONNECTION_PINS[0];
-
-  const selectedSite =
-    SHELTER_SITES.find((s) => s.code === selectedSiteCode) || SHELTER_SITES[3];
 
   return (
     <div className="w-full">
@@ -563,64 +556,31 @@ export function InicioView({
         </RevealBlock>
       </section>
 
-      {/* 10B. DESPLIEGUE (aparición simple subiendo 24 px) */}
+      {/* 10B. DESPLIEGUE (título, texto y portada-aerea.jpg a ancho completo) */}
       <section
-        className="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6"
+        className="w-full pt-24 md:pt-32 bg-white border-b border-borderLine"
         id="despliegue"
       >
-        <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto text-center">
+        <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto text-center px-6 mb-12 md:mb-16">
           <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
             08 / DESPLIEGUE
           </span>
           <h3 className="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight mt-2 mb-4">
             Mismo shelter. Distinto páramo.
           </h3>
-          <p className="font-sans text-secondaryTxt text-sm md:text-base max-w-2xl mx-auto mb-10">
+          <p className="font-sans text-secondaryTxt text-sm md:text-base max-w-2xl mx-auto">
             Los 19 shelters son idénticos y cada uno se instala en un sitio distinto. Lo que cambia es el entorno.
           </p>
+        </RevealBlock>
 
-          <div
-            className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto mb-8"
-            role="group"
-            aria-label="Selector de los 19 sitios"
-          >
-            {SHELTER_SITES.map((site) => {
-              const isSelected = site.code === selectedSiteCode;
-              return (
-                <button
-                  key={site.code}
-                  type="button"
-                  onClick={() => setSelectedSiteCode(site.code)}
-                  className={`font-mono text-xs px-3.5 py-2 border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                    isSelected
-                      ? 'bg-ink text-white font-bold border-ink'
-                      : 'border-borderLine text-secondaryTxt hover:border-ink hover:text-ink bg-white'
-                  }`}
-                >
-                  {isSelected
-                    ? `${site.code} · ${site.name.toUpperCase()}`
-                    : site.code}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="max-w-3xl mx-auto border border-borderLine bg-surfaceLow p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 bg-accentYellow" />
-                <span className="font-mono text-xs font-bold text-ink uppercase tabular-nums">
-                  REF: {selectedSite.code} // SECTOR {selectedSite.sector.toUpperCase()} ·{' '}
-                  {selectedSite.altitudeM.toLocaleString('es-CO')} M S.N.M.
-                </span>
-              </div>
-              <p className="font-sans text-xs text-secondaryTxt">
-                {selectedSite.environmentNote} ({selectedSite.coordinates})
-              </p>
-            </div>
-            <span className="font-mono text-xs text-ink font-semibold shrink-0 tabular-nums">
-              {selectedSite.capacityKva} kVA · {selectedSite.voltageKv}
-            </span>
+        <RevealBlock y={24} blur={8} delay={0.06} className="relative w-full border-t border-borderLine bg-ink overflow-hidden">
+          <TechnicalImage
+            src={IMAGES.portada}
+            alt="Vista aérea del Páramo de Chingaza con tres shelters, vía y lagunas"
+            className="w-full h-[55vh] sm:h-[68vh] md:h-[78vh] object-cover object-bottom block"
+          />
+          <div className="absolute top-4 right-4 z-10">
+            <span className="technical-chip">RENDER CONCEPTUAL</span>
           </div>
         </RevealBlock>
       </section>

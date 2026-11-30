@@ -172,7 +172,7 @@ export function Navbar({
               }}
               className="w-full mt-2 py-3 px-4 bg-ink text-white font-mono text-xs uppercase tracking-wider text-center"
             >
-              Contacto &amp; Solicitar Planos
+              Contacto
             </button>
           </div>
         )}

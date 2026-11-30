@@ -15,7 +15,6 @@ import { MediaVideo } from './MediaVideo';
 interface EstandarViewProps {
   onNavigatePage: (page: AppPage, sectionId?: string) => void;
   onOpenLightbox: (items: RenderAsset[], index: number) => void;
-  onOpenCadModal: () => void;
 }
 
 const CROSS_SECTION_ASSETS: RenderAsset[] = CROSS_SECTIONS.map((c) => ({
@@ -31,7 +30,6 @@ const CROSS_SECTION_ASSETS: RenderAsset[] = CROSS_SECTIONS.map((c) => ({
 export function EstandarView({
   onNavigatePage,
   onOpenLightbox,
-  onOpenCadModal,
 }: EstandarViewProps) {
   const [activeMarkerId, setActiveMarkerId] = useState<string>('01');
 
@@ -66,16 +64,16 @@ export function EstandarView({
                 Un estándar. Todas sus caras.
               </h1>
               <p className="font-sans text-base md:text-lg text-secondaryTxt max-w-2xl leading-relaxed">
-                Un único diseño modular de shelter eléctrico para los 19 sitios del Páramo de Chingaza. Eficiencia estructural, montaje en seco y mínima afectación al ecosistema.
+                Un único diseño de shelter eléctrico de 8 × 3 m, techo a una agua y color RAL 9002 para los 19 sitios del Páramo de Chingaza.
               </p>
             </div>
 
             <div className="flex flex-col items-start md:items-end gap-2 font-mono text-xs text-secondaryTxt shrink-0">
               <span className="bg-surfaceContainer px-3 py-1 text-ink font-semibold">
-                NORMATIVA PNN CHINGAZA
+                19 SHELTERS IDÉNTICOS
               </span>
               <span className="tabular-nums">
-                ESTRUCTURA MODULAR ELEVADA // 8.00 × 3.00 M
+                PLANTA 8 × 3 M // ELEVADO 1,5 M
               </span>
             </div>
           </div>
@@ -88,7 +86,7 @@ export function EstandarView({
           <div className="relative w-full bg-surfaceContainer border border-borderLine overflow-hidden group select-none">
             <TechnicalImage
               src={IMAGES.cenital}
-              alt="Vista cenital sin cubierta del shelter modular de 8 por 3 metros en el Páramo de Chingaza"
+              alt="Vista cenital sin cubierta del shelter de 8 por 3 metros en el Páramo de Chingaza"
               className="w-full h-auto aspect-[16/9] object-cover block"
             />
 
@@ -96,12 +94,6 @@ export function EstandarView({
               <span className="technical-chip">
                 <span className="w-1.5 h-1.5 bg-accentYellow inline-block" />
                 RENDER CONCEPTUAL
-              </span>
-            </div>
-
-            <div className="absolute top-4 right-4 z-20 hidden md:block">
-              <span className="technical-chip tabular-nums">
-                ELEV: +3.480 M.S.N.M. · LAT: 04°31&apos;N
               </span>
             </div>
 
@@ -142,13 +134,13 @@ export function EstandarView({
 
             <div className="hidden sm:flex absolute bottom-4 left-4 right-4 z-20 flex-wrap items-center justify-between gap-4 bg-ink/85 backdrop-blur-md px-5 py-3 text-white">
               <div className="flex items-center gap-6 font-mono text-xs tracking-wider uppercase">
-                <span className="text-accentYellow font-bold">DISTRIBUCIÓN TRIPARTITA</span>
+                <span className="text-accentYellow font-bold">DISTRIBUCIÓN EN 3 MÓDULOS</span>
                 <span className="hidden md:inline text-white/30">|</span>
                 <span className="hidden md:inline tabular-nums">
-                  PLANTA INTEGRAL: 24,00 M² NETA
+                  PLANTA: 8 × 3 M (24 M²)
                 </span>
                 <span className="hidden md:inline text-white/30">|</span>
-                <span className="hidden md:inline">MONTAJE 100% EN SECO</span>
+                <span className="hidden md:inline">ELEVADO 1,5 M · RAL 9002</span>
               </div>
               <span className="font-mono text-xs text-white/75">
                 SECCIÓN CENITAL // REF: ARCH-01
@@ -216,7 +208,7 @@ export function EstandarView({
               </h2>
             </div>
             <div className="font-mono text-xs text-secondaryTxt uppercase">
-              <span>PARÁMETROS HOMOLOGADOS // 19 UNIDADES</span>
+              <span>FICHA DEL ESTÁNDAR // 19 SHELTERS IDÉNTICOS</span>
             </div>
           </div>
 
@@ -264,7 +256,7 @@ export function EstandarView({
               SECCIONES / CORTES TRANSVERSALES
             </span>
             <h2 className="font-display text-3xl md:text-5xl font-semibold text-ink uppercase tracking-tight">
-              Tres compartimentos estancos.
+              Tres compartimentos.
             </h2>
           </div>
 
@@ -346,35 +338,6 @@ export function EstandarView({
                 </div>
               </div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 6: DESCARGA DE PLANOS / ACCIÓN TÉCNICA */}
-      <section className="w-full bg-white py-16 px-6 md:px-12">
-        <div className="max-w-[1320px] mx-auto p-8 md:p-10 bg-surfaceContainer border border-borderLine flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 bg-accentYellow" />
-              <span className="font-mono text-xs text-secondaryTxt uppercase font-bold">
-                EXPEDIENTE COMPLETO EN CAD &amp; PDF
-              </span>
-            </div>
-            <h3 className="font-display text-2xl md:text-3xl font-semibold text-ink uppercase">
-              Paquete de Planos Constructivos Estándar.
-            </h3>
-            <p className="font-sans text-sm md:text-base text-secondaryTxt max-w-xl leading-relaxed">
-              Descargue la documentación técnica con detalle de cimentación sobre pedestales, cálculo estructural para vientos de 120 km/h y diagramas unifilares.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto shrink-0">
-            <button
-              type="button"
-              onClick={onOpenCadModal}
-              className="px-6 py-4 bg-ink text-white font-mono text-xs uppercase tracking-wider text-center hover:bg-accentYellow hover:text-ink transition-colors cursor-pointer font-semibold whitespace-nowrap"
-            >
-              [ 01 ] SOLICITAR PLANOS DWG →
-            </button>
           </div>
         </div>
       </section>

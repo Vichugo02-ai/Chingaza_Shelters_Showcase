@@ -16,9 +16,8 @@ export default function App() {
   const [lightboxItems, setLightboxItems] = useState<RenderAsset[]>([]);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
-  // CAD / Contact modal state
-  const [cadModalOpen, setCadModalOpen] = useState(false);
-  const [cadSubject, setCadSubject] = useState<'planos' | 'contacto'>('planos');
+  // Contact modal state
+  const [contactModalOpen, setContactModalOpen] = useState(false);
 
   const { prefersReducedMotion } = useMotionCapabilities();
 
@@ -67,9 +66,8 @@ export default function App() {
     setLightboxIndex(index);
   }, []);
 
-  const handleOpenContact = useCallback((subject: 'planos' | 'contacto') => {
-    setCadSubject(subject);
-    setCadModalOpen(true);
+  const handleOpenContact = useCallback(() => {
+    setContactModalOpen(true);
   }, []);
 
   return (
@@ -78,7 +76,7 @@ export default function App() {
         <Navbar
           activePage={activePage}
           onNavigatePage={handleNavigatePage}
-          onOpenContactModal={() => handleOpenContact('contacto')}
+          onOpenContactModal={handleOpenContact}
         />
 
         <main className="flex-1 w-full">
@@ -91,14 +89,13 @@ export default function App() {
             <EstandarView
               onNavigatePage={handleNavigatePage}
               onOpenLightbox={handleOpenLightbox}
-              onOpenCadModal={() => handleOpenContact('planos')}
             />
           )}
         </main>
 
         <Footer
           onNavigatePage={handleNavigatePage}
-          onOpenContactModal={() => handleOpenContact('contacto')}
+          onOpenContactModal={handleOpenContact}
         />
 
         <RenderLightboxModal
@@ -109,9 +106,8 @@ export default function App() {
         />
 
         <CadRequestModal
-          isOpen={cadModalOpen}
-          defaultSubject={cadSubject}
-          onClose={() => setCadModalOpen(false)}
+          isOpen={contactModalOpen}
+          onClose={() => setContactModalOpen(false)}
         />
       </div>
     </MotionConfig>

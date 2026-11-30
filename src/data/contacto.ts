@@ -17,12 +17,10 @@ export function buildMailtoHref(params: {
   nombre?: string;
   empresa?: string;
   mensaje?: string;
-  formato?: string;
 }): string {
   const lines = [
     params.nombre?.trim() ? `Nombre: ${params.nombre.trim()}` : null,
     params.empresa?.trim() ? `Empresa: ${params.empresa.trim()}` : null,
-    params.formato?.trim() ? `Documentación de interés: ${params.formato.trim()}` : null,
     params.mensaje?.trim() ? `\nMensaje:\n${params.mensaje.trim()}` : null,
   ].filter(Boolean);
 
