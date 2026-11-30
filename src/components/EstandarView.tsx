@@ -1,21 +1,20 @@
-import { useEffect, useState } from 'react';
-import { Play, Pause, Maximize2, ArrowLeft } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
 import {
   IMAGES,
   CENITAL_MARKERS,
   TECHNICAL_SPECS,
   CROSS_SECTIONS,
-  SIMULATION_VIDEOS,
+  STANDARD_VIDEOS,
   type AppPage,
   type RenderAsset,
 } from '../data/chingazaData';
-import type { WalkthroughModalData } from './WalkthroughModal';
 import { TechnicalImage } from './TechnicalImage';
+import { MediaVideo } from './MediaVideo';
 
 interface EstandarViewProps {
   onNavigatePage: (page: AppPage, sectionId?: string) => void;
   onOpenLightbox: (items: RenderAsset[], index: number) => void;
-  onOpenWalkthrough: (data: WalkthroughModalData) => void;
   onOpenCadModal: () => void;
 }
 
@@ -32,27 +31,9 @@ const CROSS_SECTION_ASSETS: RenderAsset[] = CROSS_SECTIONS.map((c) => ({
 export function EstandarView({
   onNavigatePage,
   onOpenLightbox,
-  onOpenWalkthrough,
   onOpenCadModal,
 }: EstandarViewProps) {
   const [activeMarkerId, setActiveMarkerId] = useState<string>('01');
-  const [playingSimId, setPlayingSimId] = useState<string | null>(null);
-  const [simProgress, setSimProgress] = useState<Record<string, number>>({
-    'sim-escalera': 12,
-    'sim-bt': 8,
-  });
-
-  useEffect(() => {
-    if (!playingSimId) return;
-    const timer = window.setInterval(() => {
-      setSimProgress((prev) => {
-        const current = prev[playingSimId] ?? 0;
-        const next = current >= 30 ? 0 : current + 1;
-        return { ...prev, [playingSimId]: next };
-      });
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [playingSimId]);
 
   const leftSpecs = TECHNICAL_SPECS.filter((s) => s.column === 'left');
   const rightSpecs = TECHNICAL_SPECS.filter((s) => s.column === 'right');
@@ -60,7 +41,7 @@ export function EstandarView({
   return (
     <div className="flex flex-col w-full bg-white">
       {/* SECTION 1: HEADER & HERO INTRO */}
-      <section className="w-full bg-white pt-20 md:pt-28 pb-12 px-6 md:px-12 border-b border-borderLine">
+      <section className="w-full bg-white pt-24 md:pt-28 pb-12 px-6 md:px-12 border-b border-borderLine">
         <div className="max-w-[1320px] mx-auto">
           <div className="mb-6">
             <button
@@ -104,7 +85,6 @@ export function EstandarView({
       {/* SECTION 2: VISTA CENITAL EXPLOTADA CON MARCADORES TÉCNICOS */}
       <section className="w-full bg-white py-14 md:py-20 px-6 md:px-12">
         <div className="max-w-[1320px] mx-auto space-y-6">
-          {/* Contenedor Principal del Diagrama Cenital */}
           <div className="relative w-full bg-surfaceContainer border border-borderLine overflow-hidden group select-none">
             <TechnicalImage
               src={IMAGES.cenital}
@@ -112,7 +92,6 @@ export function EstandarView({
               className="w-full h-auto aspect-[16/9] object-cover block"
             />
 
-            {/* Chip de Render Conceptual */}
             <div className="absolute top-4 left-4 z-20">
               <span className="technical-chip">
                 <span className="w-1.5 h-1.5 bg-accentYellow inline-block" />
@@ -120,14 +99,12 @@ export function EstandarView({
               </span>
             </div>
 
-            {/* Coordenada Cartográfica Topográfica */}
             <div className="absolute top-4 right-4 z-20 hidden md:block">
               <span className="technical-chip tabular-nums">
                 ELEV: +3.480 M.S.N.M. · LAT: 04°31&apos;N
               </span>
             </div>
 
-            {/* 3 Marcadores Interactivos sobre la Vista Cenital */}
             {CENITAL_MARKERS.map((marker) => {
               const isActive = marker.id === activeMarkerId;
               return (
@@ -163,7 +140,6 @@ export function EstandarView({
               );
             })}
 
-            {/* Barra Inferior de la Plataforma */}
             <div className="hidden sm:flex absolute bottom-4 left-4 right-4 z-20 flex-wrap items-center justify-between gap-4 bg-ink/85 backdrop-blur-md px-5 py-3 text-white">
               <div className="flex items-center gap-6 font-mono text-xs tracking-wider uppercase">
                 <span className="text-accentYellow font-bold">DISTRIBUCIÓN TRIPARTITA</span>
@@ -180,7 +156,6 @@ export function EstandarView({
             </div>
           </div>
 
-          {/* Guía Explicativa de las Tres Bahías */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
             {CENITAL_MARKERS.map((marker) => {
               const isActive = marker.id === activeMarkerId;
@@ -246,7 +221,6 @@ export function EstandarView({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16 gap-y-1">
-            {/* Columna Izquierda */}
             <div className="flex flex-col divide-y divide-borderLine">
               {leftSpecs.map((row) => (
                 <div
@@ -263,7 +237,6 @@ export function EstandarView({
               ))}
             </div>
 
-            {/* Columna Derecha */}
             <div className="flex flex-col divide-y divide-borderLine">
               {rightSpecs.map((row) => (
                 <div
@@ -336,7 +309,7 @@ export function EstandarView({
         </div>
       </section>
 
-      {/* SECTION 5: DOS VIDEOS LADO A LADO CON UI DE REPRODUCTOR TÉCNICO */}
+      {/* SECTION 5: DOS VIDEOS REALES LADO A LADO */}
       <section className="w-full bg-surfaceLow py-20 px-6 md:px-12 border-b border-borderLine">
         <div className="max-w-[1320px] mx-auto space-y-12">
           <div className="space-y-2">
@@ -349,94 +322,30 @@ export function EstandarView({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            {SIMULATION_VIDEOS.map((sim) => {
-              const isPlaying = playingSimId === sim.id;
-              const currentSec = simProgress[sim.id] ?? 0;
-              const pct = Math.round((currentSec / sim.durationSec) * 100);
-              return (
-                <div key={sim.id} className="flex flex-col space-y-4">
-                  <div className="relative bg-ink overflow-hidden group border border-borderLine">
-                    <TechnicalImage
-                      src={sim.src}
-                      alt={sim.alt}
-                      className={`w-full h-auto aspect-[16/9] object-cover transition-all duration-1000 ${
-                        isPlaying
-                          ? 'opacity-100 scale-105'
-                          : 'opacity-85 group-hover:opacity-100'
-                      }`}
-                    />
-
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="technical-chip">{sim.badge}</span>
-                    </div>
-
-                    {/* Botón Play/Pause Central */}
-                    <button
-                      type="button"
-                      aria-label={
-                        isPlaying ? `Pausar ${sim.title}` : `Reproducir ${sim.title}`
-                      }
-                      onClick={() =>
-                        setPlayingSimId((prev) => (prev === sim.id ? null : sim.id))
-                      }
-                      className="absolute inset-0 flex items-center justify-center z-20 cursor-pointer"
-                    >
-                      <span className="w-14 h-14 bg-white/95 rounded-full flex items-center justify-center text-ink shadow-lg group-hover:scale-105 group-hover:bg-accentYellow transition-all">
-                        {isPlaying ? (
-                          <Pause className="w-6 h-6" />
-                        ) : (
-                          <Play className="w-6 h-6 ml-0.5 fill-current" />
-                        )}
-                      </span>
-                    </button>
-
-                    {/* Barra de Controles Inferior */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-ink via-ink/80 to-transparent z-30 flex flex-col gap-2">
-                      <div className="w-full h-1 bg-white/20 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-accentYellow transition-all duration-300"
-                          style={{ width: `${pct}%` }}
-                        />
-                      </div>
-                      <div className="flex items-center justify-between text-white font-mono text-xs">
-                        <div className="flex items-center gap-3">
-                          <span className="text-accentYellow uppercase font-bold">
-                            {sim.tag}
-                          </span>
-                          <span className="text-white/75 tabular-nums">
-                            00:{String(currentSec).padStart(2, '0')} / {sim.durationLabel}
-                          </span>
-                        </div>
-                        <button
-                          type="button"
-                          aria-label={`Abrir recorrido completo de ${sim.title}`}
-                          onClick={() =>
-                            onOpenWalkthrough({
-                              title: sim.title,
-                              tag: sim.tag,
-                              steps: sim.sequenceSteps,
-                            })
-                          }
-                          className="inline-flex items-center gap-1.5 text-white/80 hover:text-accentYellow transition-colors cursor-pointer"
-                        >
-                          <span className="text-[10px]">HD</span>
-                          <Maximize2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="space-y-1">
-                    <h3 className="font-display text-xl font-medium text-ink uppercase">
-                      {sim.title}
-                    </h3>
-                    <p className="font-sans text-sm text-secondaryTxt leading-relaxed">
-                      {sim.description}
-                    </p>
+            {STANDARD_VIDEOS.map((vid) => (
+              <div key={vid.id} className="flex flex-col space-y-4">
+                <div className="relative aspect-[16/9] bg-ink overflow-hidden border border-borderLine">
+                  <MediaVideo
+                    src={vid.videoSrc}
+                    poster={vid.posterSrc}
+                    ariaLabel={vid.alt}
+                    buttonPositionClass="bottom-3 right-3"
+                  />
+                  <div className="absolute top-4 left-4 z-10 pointer-events-none">
+                    <span className="technical-chip">RENDER CONCEPTUAL</span>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="space-y-1">
+                  <h3 className="font-display text-xl font-medium text-ink uppercase">
+                    {vid.title}
+                  </h3>
+                  <p className="font-sans text-sm text-secondaryTxt leading-relaxed">
+                    {vid.description}
+                  </p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Play, Pause, Maximize2, ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, useInView, useScroll, useTransform } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
 import {
   IMAGES,
-  TRANSITION_RENDERS,
-  COMPARTMENTS,
+  VIDEOS,
   PROGRAM_METRICS,
   CONNECTION_PINS,
   WALKTHROUGH_CARDS,
@@ -12,14 +12,19 @@ import {
   type AppPage,
   type RenderAsset,
 } from '../data/chingazaData';
-import type { WalkthroughModalData } from './WalkthroughModal';
+import { MONO_EASE, useMotionCapabilities } from '../hooks/useMotionConfig';
 import { TechnicalImage } from './TechnicalImage';
+import { MediaVideo } from './MediaVideo';
+import { RevealBlock } from './motion/RevealBlock';
+import { HeroStickySection } from './motion/HeroStickySection';
+import { StatementsStickySection } from './motion/StatementsStickySection';
+import { ArchitectureStickySection } from './motion/ArchitectureStickySection';
+import { ManifestoScrollReveal } from './motion/ManifestoScrollReveal';
+import { StackedCardsSection } from './motion/StackedCardsSection';
 
 interface InicioViewProps {
   onNavigatePage: (page: AppPage, sectionId?: string) => void;
   onOpenLightbox: (items: RenderAsset[], index: number) => void;
-  onOpenWalkthrough: (data: WalkthroughModalData) => void;
-  onOpenSiteCatalog: (siteCode?: string) => void;
 }
 
 const BENTO_RENDERS: RenderAsset[] = [
@@ -82,13 +87,8 @@ const BENTO_RENDERS: RenderAsset[] = [
 export function InicioView({
   onNavigatePage,
   onOpenLightbox,
-  onOpenWalkthrough,
-  onOpenSiteCatalog,
 }: InicioViewProps) {
-  // Interactive state for Section 05 Drone Reconnaissance Player
-  const [dronePlaying, setDronePlaying] = useState(false);
-  const [droneSeconds, setDroneSeconds] = useState(42);
-  const droneTotalSec = 195; // 3:15
+  const { enableSticky, enableAnimations } = useMotionCapabilities();
 
   // Interactive state for Section 06 Connection Pins
   const [activeConnId, setActiveConnId] = useState<string>('01');
@@ -96,19 +96,21 @@ export function InicioView({
   // Interactive state for Section 08 Deployment Sites
   const [selectedSiteCode, setSelectedSiteCode] = useState<string>('S-04');
 
-  useEffect(() => {
-    if (!dronePlaying) return;
-    const timer = window.setInterval(() => {
-      setDroneSeconds((prev) => (prev >= droneTotalSec ? 0 : prev + 1));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [dronePlaying]);
+  // Section 8: Video scale 0.9 -> 1 on scroll entry
+  const videoWrapperRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: videoProgress } = useScroll({
+    target: videoWrapperRef,
+    offset: ['start 0.92', 'center 0.58'],
+  });
+  const videoScale = useTransform(videoProgress, [0, 1], [0.9, 1]);
+  const videoOpacity = useTransform(videoProgress, [0, 0.7], [0.65, 1]);
 
-  const formatTime = (sec: number) => {
-    const m = Math.floor(sec / 60);
-    const s = sec % 60;
-    return `${m}:${String(s).padStart(2, '0')}`;
-  };
+  // Section 9: Connections sequential pins 01 -> 05 when diagram enters view
+  const connectionsDiagramRef = useRef<HTMLDivElement>(null);
+  const connectionsInView = useInView(connectionsDiagramRef, {
+    once: true,
+    amount: 0.25,
+  });
 
   const activePin =
     CONNECTION_PINS.find((p) => p.id === activeConnId) || CONNECTION_PINS[0];
@@ -118,138 +120,24 @@ export function InicioView({
 
   return (
     <div className="w-full">
-      {/* BEGIN: PortadaHero */}
-      <section
-        className="relative w-full pt-20 md:pt-28 pb-12 overflow-hidden border-b border-borderLine flex flex-col items-center justify-start md:min-h-[860px]"
-        id="hero"
-      >
-        {/* Titular Tipográfico Masivo de Borde a Borde (Desktop) */}
-        <div className="hidden md:block w-full select-none pointer-events-none text-center leading-none z-0">
-          <h1 className="font-display font-bold text-ink tracking-tighter text-[13.5vw] uppercase m-0 p-0 leading-none">
-            CHINGAZA
-          </h1>
-        </div>
+      {/* 2. PORTADA + FILA DE CINCO IMÁGENES (250vh sticky en escritorio) */}
+      <HeroStickySection onOpenLightbox={onOpenLightbox} />
 
-        {/* Imagen Enmarcada Sobrepuesta */}
-        <div className="relative w-full max-w-[1320px] px-4 md:px-6 md:-mt-[6.2vw] z-10">
-          <div className="relative w-full h-[520px] md:h-[580px] border border-borderLine overflow-hidden bg-tenue group">
-            <TechnicalImage
-              src={IMAGES.maestra}
-              alt="Vista frontal shelter maestra Páramo de Chingaza"
-              className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.01]"
-            />
+      {/* 3. ENUNCIADOS (300vh sticky sobre blanco en escritorio) */}
+      <StatementsStickySection />
 
-            {/* Chip Técnico de Render */}
-            <div className="absolute top-4 left-4 md:left-auto md:right-4 z-20 flex items-center gap-2">
-              <span className="technical-chip">
-                <span className="w-1.5 h-1.5 bg-accentYellow inline-block md:hidden" />
-                RENDER CONCEPTUAL
-              </span>
-            </div>
-
-            {/* Altitud móvil */}
-            <div className="absolute top-4 right-4 z-20 md:hidden">
-              <span className="technical-chip-light">ALT. 3.480 M</span>
-            </div>
-
-            {/* Overlay con Información Arquitectónica */}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/25 to-transparent flex flex-col justify-end p-6 md:p-12 text-white">
-              <div className="max-w-3xl space-y-2.5">
-                <div className="md:hidden bg-white/95 text-ink px-3 py-1 w-fit font-display font-bold text-3xl tracking-tighter">
-                  CHINGAZA
-                </div>
-                <span className="font-mono text-[11px] md:text-xs tracking-widest text-white/85 uppercase block">
-                  SEM INGENIERÍA · PARQUE NACIONAL NATURAL CHINGAZA · CUNDINAMARCA Y META
-                </span>
-                <p className="font-display text-2xl md:text-4xl font-normal text-white tracking-tight">
-                  19 shelters. Un programa de infraestructura eléctrica.
-                </p>
-              </div>
-            </div>
-
-            {/* Botón discreto de inspección */}
-            <button
-              type="button"
-              onClick={() => onOpenLightbox(TRANSITION_RENDERS, 2)}
-              aria-label="Ampliar vista maestra"
-              className="absolute bottom-6 right-6 z-20 hidden sm:inline-flex items-center gap-2 px-3.5 py-2 bg-white/90 text-ink font-mono text-[11px] uppercase border border-borderLine hover:bg-accentYellow transition-colors cursor-pointer"
-            >
-              <Maximize2 className="w-3.5 h-3.5" />
-              <span>Inspeccionar vista</span>
-            </button>
-          </div>
-        </div>
-      </section>
-      {/* END: PortadaHero */}
-
-      {/* BEGIN: FilaCincoImagenes */}
-      <section
-        className="w-full border-b border-borderLine bg-white py-12 px-6 overflow-hidden"
-        aria-label="Galería de transición de renders"
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3 items-center">
-            {TRANSITION_RENDERS.map((item, idx) => {
-              const isCenter = idx === 2;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => onOpenLightbox(TRANSITION_RENDERS, idx)}
-                  className={`relative text-left bg-tenue overflow-hidden group cursor-pointer focus-visible:outline-2 focus-visible:outline-ink ${
-                    isCenter
-                      ? 'h-[260px] md:h-[290px] border-2 border-ink z-10 md:-my-4'
-                      : 'h-[220px] border border-borderLine hover:border-ink'
-                  }`}
-                >
-                  <TechnicalImage
-                    src={item.src}
-                    alt={item.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute top-2 right-2">
-                    <span className="technical-chip">RENDER CONCEPTUAL</span>
-                  </div>
-                  <div
-                    className={`absolute bottom-2 left-2 font-mono text-[10px] text-white px-2 py-0.5 uppercase tracking-wider ${
-                      isCenter ? 'bg-ink/90' : 'bg-ink/75'
-                    }`}
-                  >
-                    {item.fig}
-                  </div>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-      {/* END: FilaCincoImagenes */}
-
-      {/* BEGIN: EnunciadoProyecto */}
-      <section
-        className="w-full py-24 md:py-36 bg-white border-b border-borderLine text-center px-6"
-        id="proyecto"
-      >
-        <div className="max-w-[1000px] mx-auto space-y-6">
-          <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
-            01 / EL PROYECTO
-          </span>
-          <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-light text-ink tracking-tight leading-none text-balance">
-            Energía donde nace el agua.
-          </h2>
-          <div className="w-12 h-px bg-ink mx-auto mt-8" />
-        </div>
-      </section>
-      {/* END: EnunciadoProyecto */}
-
-      {/* BEGIN: ElEstandarBento */}
+      {/* 4. PÁRRAFO Y MOSAICO (02 / EL ESTÁNDAR) */}
       <section
         className="w-full py-20 md:py-32 bg-white border-b border-borderLine px-6"
         id="estandar"
       >
         <div className="max-w-[1320px] mx-auto">
-          {/* Encabezado de la Sección */}
-          <div className="text-center max-w-2xl mx-auto mb-14 space-y-3">
+          <RevealBlock
+            y={20}
+            blur={12}
+            duration={0.9}
+            className="text-center max-w-2xl mx-auto mb-14 space-y-3"
+          >
             <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
               02 / EL ESTÁNDAR
             </span>
@@ -259,12 +147,17 @@ export function InicioView({
             <p className="font-sans text-secondaryTxt text-sm md:text-base leading-relaxed pt-2">
               19 shelters eléctricos idénticos —media tensión, transformación y baja tensión— instalados en 19 sitios distintos del páramo de Chingaza.
             </p>
-          </div>
+          </RevealBlock>
 
-          {/* Mosaico Bento Riguroso */}
+          {/* Mosaico Bento: imágenes suben 40 px y aparecen escalonadas */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
             {/* Tarjeta 1: Corte Longitudinal Principal */}
-            <div className="md:col-span-8 border border-borderLine p-4 bg-white flex flex-col justify-between">
+            <RevealBlock
+              y={40}
+              blur={8}
+              delay={0}
+              className="md:col-span-8 border border-borderLine p-4 bg-white flex flex-col justify-between"
+            >
               <div className="flex items-center justify-between pb-3 border-b border-borderLine mb-3 gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-ink font-semibold">
                   Corte Longitudinal Arquitectónico
@@ -286,10 +179,15 @@ export function InicioView({
                 <span>ESCALA: S/E INTERNA</span>
                 <span>EQUIPAMIENTO COMPLETO VISIBLE</span>
               </div>
-            </div>
+            </RevealBlock>
 
             {/* Tarjeta 2: Vista Cenital sin Techo */}
-            <div className="md:col-span-4 border border-borderLine p-4 bg-white flex flex-col justify-between">
+            <RevealBlock
+              y={40}
+              blur={8}
+              delay={0.1}
+              className="md:col-span-4 border border-borderLine p-4 bg-white flex flex-col justify-between"
+            >
               <div className="flex items-center justify-between pb-3 border-b border-borderLine mb-3 gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-ink font-semibold">
                   Planta Cenital
@@ -311,10 +209,15 @@ export function InicioView({
                 <span>DISTRIBUCIÓN 3 MÓDULOS</span>
                 <span>ÁREA: 24 m²</span>
               </div>
-            </div>
+            </RevealBlock>
 
             {/* Tarjeta 3: Sección de Conjunto Completa */}
-            <div className="md:col-span-12 border border-borderLine p-4 bg-white">
+            <RevealBlock
+              y={40}
+              blur={8}
+              delay={0.08}
+              className="md:col-span-12 border border-borderLine p-4 bg-white"
+            >
               <div className="flex items-center justify-between pb-3 border-b border-borderLine mb-3 gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-ink font-semibold">
                   Corte Longitudinal Arquitectónico del Conjunto con Cimentación
@@ -332,9 +235,9 @@ export function InicioView({
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.015]"
                 />
               </button>
-            </div>
+            </RevealBlock>
 
-            {/* Tarjeta 4: Subcuadrícula 3 Cortes Transversales */}
+            {/* Tarjeta 4: Subcuadrícula 3 Cortes Transversales escalonados */}
             {[
               {
                 title: 'Sec. Transversal: Media Tensión',
@@ -357,8 +260,14 @@ export function InicioView({
                 note: 'Distribución y acometida a caja',
                 lightboxIdx: 5,
               },
-            ].map((cut) => (
-              <div key={cut.title} className="md:col-span-4 border border-borderLine p-4 bg-white">
+            ].map((cut, idx) => (
+              <RevealBlock
+                key={cut.title}
+                y={40}
+                blur={8}
+                delay={idx * 0.1}
+                className="md:col-span-4 border border-borderLine p-4 bg-white"
+              >
                 <div className="flex items-center justify-between pb-2 border-b border-borderLine mb-3 gap-2">
                   <span className="font-mono text-xs text-ink font-medium truncate">
                     {cut.title}
@@ -377,12 +286,11 @@ export function InicioView({
                   />
                 </button>
                 <p className="font-mono text-[11px] text-secondaryTxt mt-2">{cut.note}</p>
-              </div>
+              </RevealBlock>
             ))}
           </div>
 
-          {/* Enlace directo a la pantalla completa de El Estándar */}
-          <div className="mt-12 flex justify-center">
+          <RevealBlock y={20} blur={6} className="mt-12 flex justify-center">
             <button
               type="button"
               onClick={() => onNavigatePage('estandar')}
@@ -391,202 +299,70 @@ export function InicioView({
               <span>Explorar ficha técnica completa del estándar</span>
               <ArrowRight className="w-4 h-4" />
             </button>
-          </div>
+          </RevealBlock>
         </div>
       </section>
-      {/* END: ElEstandarBento */}
 
-      {/* BEGIN: SeccionArquitecturaFull */}
-      <section className="relative w-full h-[75vh] min-h-[520px] md:h-[85vh] md:min-h-[640px] border-b border-borderLine overflow-hidden bg-ink">
-        <TechnicalImage
-          src={IMAGES.maestra}
-          alt="Arquitectura shelter en páramo"
-          className="w-full h-full object-cover brightness-95"
-        />
-        <div className="absolute inset-0 bg-ink/45" />
-        <div className="absolute top-6 right-6 md:top-8 md:right-8 z-20">
-          <span className="technical-chip">RENDER CONCEPTUAL</span>
-        </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 z-10">
-          <span className="font-mono text-xs tracking-widest text-white/85 uppercase mb-4">
-            03 / ARQUITECTURA
-          </span>
-          <h2 className="font-display text-5xl md:text-8xl font-medium text-white tracking-tight text-balance">
-            Media tensión.
-          </h2>
-          <span className="mt-4 font-mono text-xs text-white/80 uppercase tracking-widest max-w-xl">
-            SHELTER ELEVADO AUTÓNOMO · ENTORNO DE PÁRAMO ALTOANDINO
-          </span>
-        </div>
-      </section>
-      {/* END: SeccionArquitecturaFull */}
+      {/* 5. ARQUITECTURA (400vh sticky en escritorio) */}
+      <ArchitectureStickySection />
 
-      {/* BEGIN: SeccionNegraManifiesto */}
-      <section className="w-full py-24 md:py-36 bg-ink text-white border-b border-white/10 px-6">
-        <div className="max-w-[1240px] mx-auto">
-          <span className="font-mono text-xs tracking-widest text-white/50 uppercase block mb-8">
-            PROGRAMA ESTRUCTURAL &amp; ELÉCTRICO
-          </span>
-          <blockquote className="font-display text-2xl sm:text-4xl md:text-5xl font-light text-white leading-tight tracking-tight max-w-5xl">
-            “Media tensión, transformación y baja tensión en un mismo volumen elevado, con acometida enterrada desde el poste de llegada.”
-          </blockquote>
-        </div>
-      </section>
-      {/* END: SeccionNegraManifiesto */}
+      {/* 6. PÁRRAFO SOBRE NEGRO (palabra por palabra al ritmo del scroll) */}
+      <ManifestoScrollReveal />
 
-      {/* BEGIN: SeccionNegraTarjetas */}
-      <section className="w-full py-24 md:py-36 bg-ink text-white border-b border-white/10 px-6">
-        <div className="max-w-[1100px] mx-auto">
-          <div className="mb-14">
-            <span className="font-mono text-xs font-semibold tracking-widest text-white/50 uppercase block">
-              04 / SECCIONES
-            </span>
-            <h3 className="font-display text-3xl md:text-5xl font-normal text-white tracking-tight mt-2">
-              Cada sección, a la vista.
-            </h3>
-          </div>
+      {/* 7. PILA DE TARJETAS (300vh sticky en escritorio sobre fondo negro) */}
+      <StackedCardsSection
+        bentoRenders={BENTO_RENDERS}
+        onOpenLightbox={onOpenLightbox}
+      />
 
-          <div className="space-y-8">
-            {COMPARTMENTS.map((comp, idx) => (
-              <article
-                key={comp.index}
-                className="bg-charcoalCard border border-white/10 rounded-lg p-6 md:p-8 flex flex-col md:flex-row items-center gap-8"
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenLightbox(BENTO_RENDERS, idx + 3)}
-                  className="w-full md:w-1/2 relative h-[260px] md:h-[320px] bg-black/40 overflow-hidden border border-white/10 rounded group cursor-pointer block"
-                >
-                  <TechnicalImage
-                    src={comp.src}
-                    alt={comp.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <div className="absolute top-3 right-3">
-                    <span className="technical-chip">RENDER CONCEPTUAL</span>
-                  </div>
-                </button>
-                <div className="w-full md:w-1/2 space-y-4">
-                  <div className="font-mono text-sm text-accentYellow font-bold tracking-widest">
-                    [ {comp.index} ]
-                  </div>
-                  <h4 className="font-display text-2xl md:text-3xl font-normal text-white">
-                    {comp.title}
-                  </h4>
-                  <p className="font-sans text-white/75 text-sm md:text-base leading-relaxed">
-                    {comp.description}
-                  </p>
-                  <div className="pt-4 border-t border-white/10 font-mono text-xs text-white/50 flex flex-wrap gap-6 tabular-nums">
-                    <span>{comp.specLeft}</span>
-                    <span>{comp.specRight}</span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-      {/* END: SeccionNegraTarjetas */}
-
-      {/* BEGIN: AlcanceProgramaMetricas */}
+      {/* 8. VIDEO Y CIFRAS (05 / ALCANCE DEL PROGRAMA) */}
       <section className="w-full bg-white border-b border-borderLine">
-        <div className="max-w-[1320px] mx-auto px-6 pt-24 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
-              05 / ALCANCE DEL PROGRAMA
-            </span>
-            <h3 className="font-display text-3xl md:text-4xl font-normal text-ink tracking-tight mt-1">
-              Vuelo de reconocimiento &amp; Métricas
-            </h3>
-          </div>
-          <span className="font-mono text-xs text-secondaryTxt uppercase">
-            Inspección aérea Chingaza S-01 a S-19
+        <RevealBlock
+          y={24}
+          blur={8}
+          className="max-w-[1320px] mx-auto px-6 pt-24 pb-8"
+        >
+          <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
+            05 / ALCANCE DEL PROGRAMA
           </span>
-        </div>
+        </RevealBlock>
 
-        {/* Frame Visualizador de Dron con UI de Video Interactiva */}
-        <div className="max-w-[1320px] mx-auto px-6 mb-12">
-          <div className="relative w-full h-[360px] sm:h-[520px] bg-tenue border border-borderLine overflow-hidden group">
-            <TechnicalImage
-              src={IMAGES.dron}
-              alt="Vista aérea de dron sobre shelter en el páramo"
-              className={`w-full h-full object-cover transition-transform duration-[4000ms] ease-out ${
-                dronePlaying ? 'scale-105' : 'scale-100'
-              }`}
+        {/* Video real de dron: crece de escala 0,9 a 1 al entrar */}
+        <div ref={videoWrapperRef} className="relative max-w-[1320px] mx-auto px-6 mb-12">
+          <motion.div
+            style={
+              enableSticky
+                ? { scale: videoScale, opacity: videoOpacity }
+                : undefined
+            }
+            initial={
+              !enableSticky && enableAnimations
+                ? { scale: 0.9, opacity: 0, filter: 'blur(8px)' }
+                : false
+            }
+            whileInView={
+              !enableSticky && enableAnimations
+                ? { scale: 1, opacity: 1, filter: 'blur(0px)' }
+                : undefined
+            }
+            viewport={{ once: true, amount: 'some' }}
+            transition={{ duration: 0.85, ease: MONO_EASE }}
+            className="relative w-full aspect-[16/9] max-h-[600px] bg-ink border border-borderLine overflow-hidden will-change-transform"
+          >
+            <MediaVideo
+              src={VIDEOS.dron.src}
+              poster={VIDEOS.dron.poster}
+              ariaLabel="Video aéreo de dron del shelter en el Páramo de Chingaza"
+              buttonPositionClass="bottom-4 right-4"
             />
-            <div className="absolute top-4 right-4 z-20">
+            <div className="absolute top-4 right-4 z-20 pointer-events-none">
               <span className="technical-chip">RENDER CONCEPTUAL</span>
             </div>
-
-            {/* Botón central de Play/Pause */}
-            <button
-              type="button"
-              aria-label={dronePlaying ? 'Pausar vuelo de dron' : 'Reproducir vuelo de dron'}
-              onClick={() => setDronePlaying((p) => !p)}
-              className="absolute inset-0 flex items-center justify-center z-10 cursor-pointer group/btn"
-            >
-              <span className="w-16 h-16 rounded-full bg-ink/80 backdrop-blur-sm text-white flex items-center justify-center border border-white/25 group-hover/btn:bg-accentYellow group-hover/btn:text-ink transition-colors">
-                {dronePlaying ? (
-                  <Pause className="w-6 h-6" />
-                ) : (
-                  <Play className="w-6 h-6 ml-0.5 fill-current" />
-                )}
-              </span>
-            </button>
-
-            {/* Video UI Minimalista */}
-            <div className="absolute bottom-0 inset-x-0 z-20 bg-ink/85 backdrop-blur-sm p-4 flex flex-wrap items-center justify-between gap-4 text-white font-mono text-xs border-t border-white/10">
-              <button
-                type="button"
-                onClick={() => setDronePlaying((p) => !p)}
-                className="flex items-center gap-3 cursor-pointer hover:text-accentYellow transition-colors"
-              >
-                <span
-                  className={`w-3 h-3 inline-block rounded-full ${
-                    dronePlaying ? 'bg-accentYellow' : 'bg-white/60'
-                  }`}
-                />
-                <span>
-                  {dronePlaying
-                    ? 'REPRODUCIENDO · REGISTRO DRON 4K'
-                    : 'PAUSA · REGISTRO DRON 4K'}
-                </span>
-              </button>
-
-              <div className="flex items-center gap-4">
-                <span className="tabular-nums">
-                  {formatTime(droneSeconds)} / {formatTime(droneTotalSec)}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Adelantar línea de tiempo"
-                  onClick={() =>
-                    setDroneSeconds((prev) => (prev + 25) % droneTotalSec)
-                  }
-                  className="w-28 sm:w-36 h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer"
-                >
-                  <div
-                    className="h-full bg-accentYellow transition-all duration-300"
-                    style={{
-                      width: `${Math.round((droneSeconds / droneTotalSec) * 100)}%`,
-                    }}
-                  />
-                </button>
-                <button
-                  type="button"
-                  aria-label="Ver captura aérea en pantalla completa"
-                  onClick={() => onOpenLightbox(TRANSITION_RENDERS, 0)}
-                  className="p-1 hover:text-accentYellow transition-colors cursor-pointer"
-                >
-                  <Maximize2 className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          </div>
+          </motion.div>
         </div>
 
-        {/* Banda de Métricas Numéricas MONO */}
-        <div className="border-t border-borderLine bg-white">
+        {/* Banda de Métricas Numéricas MONO: sube 24 px y aparece */}
+        <RevealBlock y={24} blur={6} className="border-t border-borderLine bg-white">
           <div className="max-w-[1320px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 divide-x divide-y sm:divide-y-0 divide-borderLine">
             {PROGRAM_METRICS.map((metric) => (
               <div key={metric.label} className="p-6 md:p-8 flex flex-col justify-between">
@@ -607,17 +383,20 @@ export function InicioView({
               </div>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
-      {/* END: AlcanceProgramaMetricas */}
 
-      {/* BEGIN: ConexionesInteractivas */}
+      {/* 9. CONEXIONES (marcadores 01 al 05 en orden) */}
       <section
         className="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6"
         id="conexiones"
       >
         <div className="max-w-[1320px] mx-auto">
-          <div className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <RevealBlock
+            y={24}
+            blur={8}
+            className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-4"
+          >
             <div>
               <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
                 06 / CONEXIONES
@@ -629,10 +408,13 @@ export function InicioView({
             <span className="font-mono text-xs text-secondaryTxt uppercase">
               Seleccione un marcador [01–05] para inspeccionar
             </span>
-          </div>
+          </RevealBlock>
 
-          {/* Contenedor de Imagen con Pines Amarillos Numerados */}
-          <div className="relative w-full bg-tenue border border-borderLine overflow-hidden mb-10">
+          {/* Contenedor de Imagen con Pines Amarillos Numerados 01 -> 05 */}
+          <div
+            ref={connectionsDiagramRef}
+            className="relative w-full bg-tenue border border-borderLine overflow-hidden mb-10"
+          >
             <TechnicalImage
               src={IMAGES.corteConjunto}
               alt="Corte técnico anotado con conexiones subterráneas"
@@ -642,7 +424,6 @@ export function InicioView({
               <span className="technical-chip">RENDER CONCEPTUAL</span>
             </div>
 
-            {/* Floating Active Pin Callout */}
             <div className="hidden sm:flex absolute top-4 left-4 z-20 bg-ink/90 backdrop-blur-md text-white px-4 py-2.5 border border-white/15 max-w-md items-start gap-3">
               <span className="w-6 h-6 rounded-full bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center shrink-0">
                 {activePin.id}
@@ -657,28 +438,50 @@ export function InicioView({
               </div>
             </div>
 
-            {/* 5 Interactive Pins */}
-            {CONNECTION_PINS.map((pin) => {
+            {CONNECTION_PINS.map((pin, idx) => {
               const isActive = pin.id === activeConnId;
               return (
-                <button
+                <motion.button
                   key={pin.id}
                   type="button"
                   aria-label={`${pin.id}: ${pin.title}`}
                   onClick={() => setActiveConnId(pin.id)}
                   style={{ top: pin.top, left: pin.left }}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-8 sm:h-8 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full border border-ink cursor-pointer transition-transform ${
-                    isActive ? 'scale-125 ring-4 ring-white/80' : 'pin-pulse hover:scale-110'
+                  initial={
+                    enableAnimations
+                      ? { opacity: 0, scale: 0.4, filter: 'blur(6px)' }
+                      : false
+                  }
+                  animate={
+                    !enableAnimations || connectionsInView
+                      ? {
+                          opacity: 1,
+                          scale: isActive ? 1.25 : 1,
+                          filter: 'blur(0px)',
+                        }
+                      : { opacity: 0, scale: 0.4, filter: 'blur(6px)' }
+                  }
+                  transition={{
+                    duration: 0.55,
+                    delay: enableAnimations ? idx * 0.14 : 0,
+                    ease: MONO_EASE,
+                  }}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 w-7 h-7 sm:w-8 sm:h-8 bg-accentYellow text-ink font-mono font-bold text-xs flex items-center justify-center rounded-full border border-ink cursor-pointer ${
+                    isActive ? 'ring-4 ring-white/80' : 'pin-pulse'
                   }`}
                 >
                   {pin.id}
-                </button>
+                </motion.button>
               );
             })}
           </div>
 
           {/* Leyenda Técnica Interactiva */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2">
+          <RevealBlock
+            y={24}
+            blur={6}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-2"
+          >
             {CONNECTION_PINS.map((pin) => {
               const isActive = pin.id === activeConnId;
               return (
@@ -710,14 +513,13 @@ export function InicioView({
                 </button>
               );
             })}
-          </div>
+          </RevealBlock>
         </div>
       </section>
-      {/* END: ConexionesInteractivas */}
 
-      {/* BEGIN: RecorridoInstalacion */}
+      {/* 10A. RECORRIDO (3 videos reales + aparición simple subiendo 24 px) */}
       <section className="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6">
-        <div className="max-w-[1320px] mx-auto">
+        <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto">
           <div className="mb-14">
             <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
               07 / RECORRIDO
@@ -729,34 +531,19 @@ export function InicioView({
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {WALKTHROUGH_CARDS.map((card) => (
-              <button
+              <article
                 key={card.id}
-                type="button"
-                onClick={() =>
-                  onOpenWalkthrough({
-                    title: card.title,
-                    tag: card.tag,
-                    steps: card.steps,
-                  })
-                }
-                className="text-left border border-borderLine bg-white p-4 flex flex-col justify-between group cursor-pointer hover:border-ink transition-colors"
+                className="text-left border border-borderLine bg-white p-4 flex flex-col justify-between"
               >
-                <div className="relative w-full h-[320px] sm:h-[420px] bg-tenue border border-borderLine overflow-hidden mb-4">
-                  <TechnicalImage
-                    src={card.coverSrc}
-                    alt={card.alt}
-                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                <div className="relative w-full h-[320px] sm:h-[420px] bg-ink border border-borderLine overflow-hidden mb-4">
+                  <MediaVideo
+                    src={card.videoSrc}
+                    poster={card.posterSrc}
+                    ariaLabel={card.alt}
+                    buttonPositionClass="bottom-3 right-3"
                   />
-                  <div className="absolute top-3 right-3">
+                  <div className="absolute top-3 right-3 z-20 pointer-events-none">
                     <span className="technical-chip">RENDER CONCEPTUAL</span>
-                  </div>
-                  <div className="absolute bottom-3 left-3">
-                    <span className="technical-chip tabular-nums">{card.duration}</span>
-                  </div>
-                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                    <div className="w-12 h-12 rounded-full bg-ink/80 backdrop-blur-sm text-white flex items-center justify-center border border-white/25 group-hover:bg-accentYellow group-hover:text-ink transition-colors">
-                      <Play className="w-4 h-4 ml-0.5 fill-current" />
-                    </div>
                   </div>
                 </div>
                 <div>
@@ -770,19 +557,18 @@ export function InicioView({
                     {card.description}
                   </p>
                 </div>
-              </button>
+              </article>
             ))}
           </div>
-        </div>
+        </RevealBlock>
       </section>
-      {/* END: RecorridoInstalacion */}
 
-      {/* BEGIN: DespliegueSitios */}
+      {/* 10B. DESPLIEGUE (aparición simple subiendo 24 px) */}
       <section
         className="w-full py-24 md:py-32 bg-white border-b border-borderLine px-6"
         id="despliegue"
       >
-        <div className="max-w-[1320px] mx-auto text-center">
+        <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto text-center">
           <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
             08 / DESPLIEGUE
           </span>
@@ -793,7 +579,6 @@ export function InicioView({
             Los 19 shelters son idénticos y cada uno se instala en un sitio distinto. Lo que cambia es el entorno.
           </p>
 
-          {/* Fila Interactiva de 19 Botones de Sitio */}
           <div
             className="flex flex-wrap justify-center gap-2 max-w-4xl mx-auto mb-8"
             role="group"
@@ -820,8 +605,7 @@ export function InicioView({
             })}
           </div>
 
-          {/* Ficha Compacta del Sitio Seleccionado */}
-          <div className="max-w-3xl mx-auto mb-10 border border-borderLine bg-surfaceLow p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="max-w-3xl mx-auto border border-borderLine bg-surfaceLow p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 bg-accentYellow" />
@@ -838,20 +622,10 @@ export function InicioView({
               {selectedSite.capacityKva} kVA · {selectedSite.voltageKv}
             </span>
           </div>
-
-          {/* Botón Píldora */}
-          <button
-            type="button"
-            onClick={() => onOpenSiteCatalog(selectedSiteCode)}
-            className="font-mono text-xs uppercase px-8 py-3.5 bg-ink text-white rounded-full hover:bg-black transition-colors cursor-pointer"
-          >
-            Ver los 19 sitios
-          </button>
-        </div>
+        </RevealBlock>
       </section>
-      {/* END: DespliegueSitios */}
 
-      {/* BEGIN: EntornoFull */}
+      {/* 10C. ENTORNO (aparición simple subiendo 24 px) */}
       <section
         className="relative w-full min-h-[80vh] border-b border-borderLine bg-ink overflow-hidden flex flex-col justify-between p-8 md:p-16"
         id="entorno"
@@ -863,20 +637,29 @@ export function InicioView({
         />
         <div className="absolute inset-0 bg-ink/50" />
 
-        <div className="relative z-10 self-end">
+        <div className="relative z-10 flex items-center justify-end gap-4">
           <span className="technical-chip">RENDER CONCEPTUAL</span>
         </div>
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center my-auto py-12">
+        <RevealBlock
+          y={24}
+          blur={8}
+          className="relative z-10 max-w-4xl mx-auto text-center my-auto py-12"
+        >
           <span className="font-mono text-xs font-semibold tracking-widest text-white/85 uppercase block mb-3">
             09 / ENTORNO
           </span>
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-tight text-balance">
             Huella mínima. Páramo intacto.
           </h2>
-        </div>
+        </RevealBlock>
 
-        <div className="relative z-10 max-w-[1320px] w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <RevealBlock
+          y={24}
+          blur={8}
+          delay={0.08}
+          className="relative z-10 max-w-[1320px] w-full mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
+        >
           {ENVIRONMENT_POINTS.map((pt) => (
             <div
               key={pt.code}
@@ -890,9 +673,8 @@ export function InicioView({
               </p>
             </div>
           ))}
-        </div>
+        </RevealBlock>
       </section>
-      {/* END: EntornoFull */}
     </div>
   );
 }

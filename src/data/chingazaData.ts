@@ -1,3 +1,5 @@
+import { MEDIA_BASE } from '../config';
+
 export type AppPage = 'inicio' | 'estandar';
 
 export interface RenderAsset {
@@ -12,17 +14,41 @@ export interface RenderAsset {
   notes?: string;
 }
 
+export const LOGOS = {
+  onLight: `${MEDIA_BASE}/logo-sem.png`,
+  onDark: `${MEDIA_BASE}/logo-sem-blanco.png`,
+} as const;
+
 export const IMAGES = {
-  maestra: '/images/4-1_maestra.png',
-  dron: '/images/4-2_dron.png',
-  cenital: '/images/4-3_cenital.png',
-  corteLongitudinal: '/images/4-4_corte_longitudinal.png',
-  corteMT: '/images/4-5_corte_mt.png',
-  corteTR: '/images/4-6_corte_tr.png',
-  corteBT: '/images/4-7_corte_bt.png',
-  corteConjunto: '/images/4-8_corte_conjunto.png',
-  otraUbicacion: '/images/4-9_otra_ubicacion.png',
-  portada: '/images/4-10_portada.png',
+  maestra: `${MEDIA_BASE}/maestra.jpg`,
+  dron: `${MEDIA_BASE}/aerea-frontal.jpg`,
+  cenital: `${MEDIA_BASE}/cenital.jpg`,
+  corteLongitudinal: `${MEDIA_BASE}/corte-longitudinal.jpg`,
+  corteMT: `${MEDIA_BASE}/corte-mt.jpg`,
+  corteTR: `${MEDIA_BASE}/corte-transformador.jpg`,
+  corteBT: `${MEDIA_BASE}/corte-bt.jpg`,
+  corteConjunto: `${MEDIA_BASE}/seccion-conjunto.jpg`,
+  otraUbicacion: `${MEDIA_BASE}/otro-sitio.jpg`,
+  portada: `${MEDIA_BASE}/portada-aerea.jpg`,
+} as const;
+
+export const VIDEOS = {
+  dron: {
+    src: `${MEDIA_BASE}/video-dron.mp4`,
+    poster: `${MEDIA_BASE}/poster-video-dron.jpg`,
+  },
+  recorrido: {
+    src: `${MEDIA_BASE}/video-recorrido.mp4`,
+    poster: `${MEDIA_BASE}/poster-video-recorrido.jpg`,
+  },
+  escalera: {
+    src: `${MEDIA_BASE}/video-escalera.mp4`,
+    poster: `${MEDIA_BASE}/poster-video-escalera.jpg`,
+  },
+  salaBt: {
+    src: `${MEDIA_BASE}/video-sala-bt.mp4`,
+    poster: `${MEDIA_BASE}/poster-video-sala-bt.jpg`,
+  },
 } as const;
 
 export const TRANSITION_RENDERS: RenderAsset[] = [
@@ -45,13 +71,13 @@ export const TRANSITION_RENDERS: RenderAsset[] = [
     notes: 'Separación física estanca entre Media Tensión (izquierda), Cámara Transformador (centro) y Baja Tensión (derecha).',
   },
   {
-    id: 'fig-4-1',
-    fig: 'FIG. 4-1 / MAESTRA',
-    title: 'Elevación Maestra del Conjunto',
-    subtitle: 'Acabado exterior RAL 9002 y barandas de seguridad RAL 1021',
-    src: IMAGES.maestra,
-    alt: 'Elevación maestra destacada del shelter en el Páramo de Chingaza',
-    notes: 'Cubierta a una sola agua con pendiente 7° diseñada para evacuación pluvial y cargas de viento de 120 km/h.',
+    id: 'fig-4-10',
+    fig: 'FIG. 4-10 / PORTADA',
+    title: 'Integración en Corredor Lagunar',
+    subtitle: 'Despliegue escalonado a lo largo de la vía interna de servicio',
+    src: IMAGES.portada,
+    alt: 'Vista aérea del Páramo de Chingaza con tres shelters, vía y lagunas',
+    notes: 'Programa de 19 nodos eléctricos interconectados preservando los cuerpos de agua y turberas altoandinas.',
   },
   {
     id: 'fig-4-9',
@@ -63,13 +89,13 @@ export const TRANSITION_RENDERS: RenderAsset[] = [
     notes: 'Mismo volumen estándar replicable en topografías variables sin excavación masiva ni losas continuas.',
   },
   {
-    id: 'fig-4-10',
-    fig: 'FIG. 4-10 / PAISAJE',
-    title: 'Integración en Corredor Lagunar',
-    subtitle: 'Despliegue escalonado a lo largo de la vía interna de servicio',
-    src: IMAGES.portada,
-    alt: 'Vista general del paisaje con lagunas y tres shelters desplegados',
-    notes: 'Programa de 19 nodos eléctricos interconectados preservando los cuerpos de agua y turberas altoandinas.',
+    id: 'fig-4-1',
+    fig: 'FIG. 4-1 / MAESTRA',
+    title: 'Elevación Maestra del Conjunto',
+    subtitle: 'Acabado exterior RAL 9002 y barandas de seguridad RAL 1021',
+    src: IMAGES.maestra,
+    alt: 'Elevación maestra destacada del shelter en el Páramo de Chingaza',
+    notes: 'Cubierta a una sola agua con pendiente 7° diseñada para evacuación pluvial y cargas de viento de 120 km/h.',
   },
 ];
 
@@ -185,113 +211,43 @@ export const CONNECTION_PINS: ConnectionPin[] = [
   },
 ];
 
-export interface WalkthroughSequence {
+export interface WalkthroughVideoCard {
   id: string;
   index: string;
-  tag: string;
   title: string;
   description: string;
-  duration: string;
-  coverSrc: string;
+  videoSrc: string;
+  posterSrc: string;
   alt: string;
-  steps: {
-    stepCode: string;
-    heading: string;
-    detail: string;
-    src: string;
-  }[];
 }
 
-export const WALKTHROUGH_CARDS: WalkthroughSequence[] = [
+export const WALKTHROUGH_CARDS: WalkthroughVideoCard[] = [
   {
     id: 'recorrido-lateral',
     index: '01 / SECUENCIA',
-    tag: 'SECUENCIA 01',
     title: 'Recorrido lateral',
     description: 'De la acometida de media tensión a la salida de baja tensión;',
-    duration: '00:42',
-    coverSrc: IMAGES.corteLongitudinal,
+    videoSrc: VIDEOS.recorrido.src,
+    posterSrc: VIDEOS.recorrido.poster,
     alt: 'Recorrido transversal desde media tensión hasta baja tensión',
-    steps: [
-      {
-        stepCode: 'FASE 01 · MT',
-        heading: 'Ingreso de Media Tensión 12 kV',
-        detail: 'Acometida subterránea en ductos galvanizados desde caja CS276-1 hacia las 4 celdas CHINT AIS.',
-        src: IMAGES.corteMT,
-      },
-      {
-        stepCode: 'FASE 02 · TR',
-        heading: 'Cámara de Transformación 630 kVA',
-        detail: 'Compartimento central con aislamiento cortafuego, bancada antivibratoria y ventilación natural.',
-        src: IMAGES.corteTR,
-      },
-      {
-        stepCode: 'FASE 03 · BT',
-        heading: 'Distribución en Baja Tensión',
-        detail: 'Cuatro tableros modulares con salida por canaleta vertical estanca hacia la red de distribución.',
-        src: IMAGES.corteBT,
-      },
-    ],
   },
   {
     id: 'llegada',
     index: '02 / ACCESO',
-    tag: 'SECUENCIA 02',
     title: 'Llegada',
     description: 'Plataforma de grating negro de 8 m con barandas amarillas y escalera paralela a la fachada;',
-    duration: '00:36',
-    coverSrc: IMAGES.maestra,
+    videoSrc: VIDEOS.escalera.src,
+    posterSrc: VIDEOS.escalera.poster,
     alt: 'Plataforma de llegada con grating negro y barandas amarillas',
-    steps: [
-      {
-        stepCode: 'PASO 01 · ESCALERA',
-        heading: 'Ascenso Lateral de Derecha a Izquierda',
-        detail: 'Escalera metálica paralela a la fachada frontal con peldaños antideslizantes y doble pasamanos RAL 1021.',
-        src: IMAGES.maestra,
-      },
-      {
-        stepCode: 'PASO 02 · PLATAFORMA',
-        heading: 'Pasarela Continua de 8,00 Metros',
-        detail: 'Grating electrosoldado negro que permite drenaje inmediato de lluvia, granizo y neblina de páramo.',
-        src: IMAGES.dron,
-      },
-      {
-        stepCode: 'PASO 03 · ACCESO',
-        heading: 'Frente Técnico de Tres Bahías',
-        detail: 'Puertas con celosías en MT y Transformador; puerta doble más acceso peatonal estanco en BT.',
-        src: IMAGES.cenital,
-      },
-    ],
   },
   {
     id: 'sala-bt',
     index: '03 / OPERACIÓN',
-    tag: 'SECUENCIA 03',
     title: 'Sala de baja tensión',
     description: 'Cuatro tableros con puerta doble y puerta de personal para maniobras seguras.',
-    duration: '00:38',
-    coverSrc: IMAGES.corteBT,
+    videoSrc: VIDEOS.salaBt.src,
+    posterSrc: VIDEOS.salaBt.poster,
     alt: 'Sala de baja tensión con cuatro tableros y acceso de personal',
-    steps: [
-      {
-        stepCode: 'OP 01 · INGRESO',
-        heading: 'Puerta Peatonal Estanca',
-        detail: 'Acceso independiente con barra antipánico, iluminación LED de emergencia y pasillo libre de 1,20 m.',
-        src: IMAGES.corteBT,
-      },
-      {
-        stepCode: 'OP 02 · TABLEROS',
-        heading: 'Cuatro Tableros de 2,0 × 0,8 × 0,8 m',
-        detail: 'Configuración modular con apertura frontal a 180°, medición inteligente y enlace de telecontrol.',
-        src: IMAGES.corteLongitudinal,
-      },
-      {
-        stepCode: 'OP 03 · SALIDA',
-        heading: 'Canaleta Vertical hacia Caja CS276-1',
-        detail: 'Descarga subterránea sellada al costado derecho del shelter sin interferir con el suelo orgánico.',
-        src: IMAGES.corteConjunto,
-      },
-    ],
   },
 ];
 
@@ -463,49 +419,32 @@ export const CROSS_SECTIONS: CrossSectionItem[] = [
   },
 ];
 
-export interface SimulationVideoItem {
+export interface StandardVideoItem {
   id: string;
-  badge: string;
-  tag: string;
   title: string;
   description: string;
-  durationSec: number;
-  durationLabel: string;
-  src: string;
+  videoSrc: string;
+  posterSrc: string;
   alt: string;
-  sequenceSteps: {
-    stepCode: string;
-    heading: string;
-    detail: string;
-    src: string;
-  }[];
 }
 
-export const SIMULATION_VIDEOS: SimulationVideoItem[] = [
+export const STANDARD_VIDEOS: StandardVideoItem[] = [
   {
-    id: 'sim-escalera',
-    badge: 'SIMULACIÓN 3D',
-    tag: 'ACCESO // ESCALERA',
+    id: 'vid-escalera',
     title: 'Escalera y Plataforma Exterior',
     description:
       'Acceso lateral por escalera metálica paralela y recorrido completo sobre plataforma de grating galvanizado negro con baranda de seguridad RAL 1021.',
-    durationSec: 30,
-    durationLabel: '00:30',
-    src: IMAGES.maestra,
-    alt: 'Simulación funcional de recorrido sobre la plataforma y escaleras de acceso al shelter',
-    sequenceSteps: WALKTHROUGH_CARDS[1].steps,
+    videoSrc: VIDEOS.escalera.src,
+    posterSrc: VIDEOS.escalera.poster,
+    alt: 'Recorrido sobre la plataforma y escaleras de acceso al shelter',
   },
   {
-    id: 'sim-bt',
-    badge: 'SIMULACIÓN 3D',
-    tag: 'MANIOBRA // SALA BT',
+    id: 'vid-bt',
     title: 'Operación Sala de Baja Tensión',
     description:
       'Operación de compuertas dobles y acceso de personal para inspección y maniobra de los 4 tableros de baja tensión en condiciones climáticas adversas.',
-    durationSec: 30,
-    durationLabel: '00:30',
-    src: IMAGES.corteLongitudinal,
-    alt: 'Recorrido interior mostrando maniobras y apertura de compuertas en la sala de baja tensión',
-    sequenceSteps: WALKTHROUGH_CARDS[2].steps,
+    videoSrc: VIDEOS.salaBt.src,
+    posterSrc: VIDEOS.salaBt.poster,
+    alt: 'Recorrido interior en la sala de baja tensión',
   },
 ];

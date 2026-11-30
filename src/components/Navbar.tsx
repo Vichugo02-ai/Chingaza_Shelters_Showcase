@@ -1,18 +1,16 @@
 import { useState } from 'react';
 import { Home, Compass, Menu, X } from 'lucide-react';
-import type { AppPage } from '../data/chingazaData';
+import { LOGOS, type AppPage } from '../data/chingazaData';
 
 interface NavbarProps {
   activePage: AppPage;
   onNavigatePage: (page: AppPage, sectionId?: string) => void;
-  onOpenSiteCatalog: () => void;
   onOpenContactModal: () => void;
 }
 
 export function Navbar({
   activePage,
   onNavigatePage,
-  onOpenSiteCatalog,
   onOpenContactModal,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -28,21 +26,25 @@ export function Navbar({
       <header className="hidden md:flex fixed top-6 left-0 right-0 z-50 justify-center px-4 pointer-events-none">
         <nav
           aria-label="Navegación Principal"
-          className="pointer-events-auto flex items-center justify-between gap-8 px-6 py-3 bg-white/90 backdrop-blur-md border border-borderLine rounded-full max-w-[840px] w-full transition-all"
+          className="pointer-events-auto flex items-center px-6 py-3 bg-white/92 backdrop-blur-md border border-borderLine rounded-full transition-all"
         >
-          {/* Zone 1: Brand Wordmark */}
-          <button
-            type="button"
-            onClick={() => handleNavClick('inicio', 'hero')}
-            className="flex items-center gap-2 group whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+          {/* Color SEM Logo: 96px wide, auto height, vertically centered, 24px gap before Programa */}
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('inicio', 'hero');
+            }}
+            className="flex items-center shrink-0 mr-6 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
-            <span className="w-2.5 h-2.5 bg-ink inline-block transition-transform group-hover:scale-110" />
-            <span className="font-mono text-xs font-bold tracking-wider text-ink uppercase">
-              SEM INGENIERÍA
-            </span>
-          </button>
+            <img
+              src={LOGOS.onLight}
+              alt="SEM Ingeniería S.A.S."
+              className="w-[96px] h-auto object-contain block"
+            />
+          </a>
 
-          {/* Zone 2: 4 Clean Links */}
+          {/* Navigation Links */}
           <ul className="flex items-center gap-6 font-mono text-xs text-secondaryTxt uppercase">
             <li>
               <button
@@ -71,18 +73,10 @@ export function Navbar({
             <li>
               <button
                 type="button"
-                onClick={() => {
-                  if (activePage !== 'inicio') {
-                    handleNavClick('inicio', 'despliegue');
-                  } else {
-                    const el = document.getElementById('despliegue');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                    else onOpenSiteCatalog();
-                  }
-                }}
+                onClick={() => handleNavClick('inicio', 'conexiones')}
                 className="whitespace-nowrap shrink-0 cursor-pointer transition-colors hover:text-ink"
               >
-                Sitios
+                Conexiones
               </button>
             </li>
             <li>
@@ -96,38 +90,40 @@ export function Navbar({
             </li>
           </ul>
 
-          {/* Zone 3: 1 Primary CTA */}
+          {/* Primary CTA */}
           <button
             type="button"
             onClick={onOpenContactModal}
-            className="font-mono text-xs uppercase px-4 py-1.5 bg-ink text-white rounded-full hover:bg-black transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="ml-6 font-mono text-xs uppercase px-4 py-2 bg-ink text-white rounded-full hover:bg-black transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
           >
             Contacto
           </button>
         </nav>
       </header>
 
-      {/* Mobile Top Bar (compact <= 56px to respect 15% sticky cap together with bottom bar) */}
-      <header className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-b border-borderLine">
-        <div className="h-14 px-5 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={() => handleNavClick('inicio', 'hero')}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 cursor-pointer"
+      {/* Mobile Floating Pill Header (72px color logo left of menu button, floating cleanly over content) */}
+      <header className="md:hidden fixed top-4 left-4 right-4 z-50 pointer-events-none">
+        <div className="pointer-events-auto flex items-center justify-between gap-4 px-5 py-2.5 bg-white/92 backdrop-blur-md border border-borderLine rounded-full">
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('inicio', 'hero');
+            }}
+            className="flex items-center shrink-0 cursor-pointer"
           >
-            <span className="w-5 h-5 bg-ink flex items-center justify-center font-mono text-[11px] text-white font-bold">
-              S
-            </span>
-            <span className="font-mono text-xs tracking-widest uppercase text-ink font-semibold">
-              SEM INGENIERÍA
-            </span>
-          </button>
+            <img
+              src={LOGOS.onLight}
+              alt="SEM Ingeniería S.A.S."
+              className="w-[72px] h-auto object-contain block"
+            />
+          </a>
 
           <button
             type="button"
             aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className="w-11 h-11 flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-ink hover:bg-ink hover:text-white transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -135,7 +131,7 @@ export function Navbar({
 
         {/* Mobile Drawer Menu */}
         {mobileMenuOpen && (
-          <div className="bg-white border-b border-borderLine px-5 py-4 space-y-2">
+          <div className="pointer-events-auto mt-2 bg-white/95 backdrop-blur-md border border-borderLine rounded-2xl shadow-lg px-4 py-4 space-y-2">
             <button
               type="button"
               onClick={() => handleNavClick('inicio', 'proyecto')}
@@ -154,13 +150,10 @@ export function Navbar({
             </button>
             <button
               type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenSiteCatalog();
-              }}
+              onClick={() => handleNavClick('inicio', 'conexiones')}
               className="w-full text-left py-2.5 px-3 font-mono text-xs uppercase text-ink hover:bg-surfaceLow flex justify-between items-center"
             >
-              <span>03 / Catálogo 19 sitios</span>
+              <span>03 / Conexiones</span>
               <span className="text-secondaryTxt">→</span>
             </button>
             <button

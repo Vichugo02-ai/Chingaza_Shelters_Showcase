@@ -35,7 +35,7 @@ export function RenderLightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label={current.title}
-      className="fixed inset-0 z-50 bg-ink/92 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+      className="fixed inset-0 z-[70] bg-ink/92 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
       onClick={onClose}
     >
       <div
