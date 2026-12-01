@@ -38,6 +38,7 @@ function getFrameUrl(frameIndex: number): string {
   return `${MEDIA_BASE}/despiece/frame-${padded}.webp`;
 }
 
+const FIRST_FRAME_URL = getFrameUrl(0);
 const LAST_FRAME_URL = getFrameUrl(FRAME_COUNT - 1);
 
 export function DespieceSection() {
@@ -61,11 +62,41 @@ export function DespieceSection() {
   });
 
   const activeCalloutRef = useRef<number>(-1);
+  const [shouldPreload, setShouldPreload] = useState<boolean>(false);
+  const [hasDrawnCanvas, setHasDrawnCanvas] = useState<boolean>(false);
   const [loadedCount, setLoadedCount] = useState<number>(0);
   const [activeCalloutIndex, setActiveCalloutIndex] = useState<number>(-1);
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion || shouldPreload) return;
+
+    const section = sectionRef.current;
+    if (!section) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      setShouldPreload(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldPreload(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '100%' }
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, [prefersReducedMotion, shouldPreload]);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !shouldPreload) return;
 
     let cancelled = false;
     let settled = 0;
@@ -133,6 +164,9 @@ export function DespieceSection() {
       const offsetY = (height - drawHeight) / 2;
 
       ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+      if (lastDrawnFrameRef.current === -1) {
+        setHasDrawnCanvas(true);
+      }
       lastDrawnFrameRef.current = actualIndex;
     };
 
@@ -237,7 +271,7 @@ export function DespieceSection() {
         rafIdRef.current = null;
       }
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, shouldPreload]);
 
   if (prefersReducedMotion) {
     return (
@@ -299,6 +333,14 @@ export function DespieceSection() {
         ref={stageRef}
         className="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between"
       >
+        {!hasDrawnCanvas && (
+          <img
+            src={FIRST_FRAME_URL}
+            alt="Despiece del shelter Chingaza"
+            className="absolute inset-0 w-full h-full object-contain object-center select-none pointer-events-none"
+          />
+        )}
+
         <canvas
           ref={canvasRef}
           aria-label="Animación de despiece del shelter Chingaza"
@@ -337,7 +379,7 @@ export function DespieceSection() {
             </AnimatePresence>
           </div>
 
-          {!isLoaded && (
+          {shouldPreload && !isLoaded && (
             <div
               className="max-w-xs"
               role="progressbar"

@@ -276,6 +276,7 @@ function CalloutsOverlay({
         return (
           <motion.div
             key={g.callout.id}
+            className="absolute inset-0"
             initial={false}
             animate={
               isVisible
