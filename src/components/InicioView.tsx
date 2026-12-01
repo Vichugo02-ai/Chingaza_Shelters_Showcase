@@ -20,6 +20,8 @@ import { StatementsStickySection } from './motion/StatementsStickySection';
 import { ArchitectureStickySection } from './motion/ArchitectureStickySection';
 import { ManifestoScrollReveal } from './motion/ManifestoScrollReveal';
 import { StackedCardsSection } from './motion/StackedCardsSection';
+import { DespieceSection } from './DespieceSection';
+import { RayosXSection } from './RayosXSection';
 
 interface InicioViewProps {
   onNavigatePage: (page: AppPage, sectionId?: string) => void;
@@ -556,14 +558,20 @@ export function InicioView({
         </RevealBlock>
       </section>
 
-      {/* 10B. DESPLIEGUE (título, texto y portada-aerea.jpg a ancho completo) */}
+      {/* 08. DESPIECE */}
+      <DespieceSection />
+
+      {/* 09. RAYOS X */}
+      <RayosXSection />
+
+      {/* 10. DESPLIEGUE (título, texto y portada-aerea.jpg a ancho completo) */}
       <section
         className="w-full pt-24 md:pt-32 bg-white border-b border-borderLine"
         id="despliegue"
       >
         <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto text-center px-6 mb-12 md:mb-16">
           <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
-            08 / DESPLIEGUE
+            10 / DESPLIEGUE
           </span>
           <h3 className="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight mt-2 mb-4">
             Mismo shelter. Distinto páramo.
@@ -607,7 +615,7 @@ export function InicioView({
           className="relative z-10 max-w-4xl mx-auto text-center my-auto py-12"
         >
           <span className="font-mono text-xs font-semibold tracking-widest text-white/85 uppercase block mb-3">
-            09 / ENTORNO
+            11 / ENTORNO
           </span>
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-tight text-balance">
             Huella mínima. Páramo intacto.

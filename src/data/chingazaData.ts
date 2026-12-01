@@ -412,3 +412,32 @@ export const STANDARD_VIDEOS: StandardVideoItem[] = [
     alt: 'Recorrido interior en la sala de baja tensión con cuatro tableros y puerta de personal',
   },
 ];
+
+export interface RayosXCallout {
+  id: string;
+  label: string;
+  x: number;
+  y: number;
+}
+
+export const RAYOS_X_CALLOUTS: RayosXCallout[] = [
+  {
+    id: 'celdas-mt',
+    label: '4 celdas CHINT 12 kV AIS',
+    x: 34,
+    y: 45,
+  },
+  {
+    id: 'transformador',
+    label: 'Transformador 630 kVA',
+    x: 51,
+    y: 46,
+  },
+  {
+    id: 'tableros-bt',
+    label: '4 tableros de BT · 2,0 × 0,8 × 0,8 m',
+    x: 63,
+    y: 44,
+  },
+];
+
