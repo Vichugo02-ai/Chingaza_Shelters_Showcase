@@ -277,7 +277,7 @@ export function DespieceSection() {
     return (
       <section
         id="despiece"
-        className="relative w-full h-screen min-h-[600px] bg-gradient-to-b from-[#CFD3D7] to-[#DBDEE0] border-b border-borderLine flex flex-col overflow-hidden"
+        className="relative w-full h-screen min-h-[600px] bg-gradient-to-b from-[#E9EDF2] to-[#E9ECF0] border-b border-borderLine flex flex-col overflow-hidden"
       >
         <div className="relative z-10 w-full max-w-[1320px] mx-auto pt-24 md:pt-28 pb-4 px-6 shrink-0">
           <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
@@ -327,7 +327,7 @@ export function DespieceSection() {
     <section
       id="despiece"
       ref={sectionRef}
-      className="relative w-full h-[400vh] bg-gradient-to-b from-[#CFD3D7] to-[#DBDEE0] border-b border-borderLine"
+      className="relative w-full h-[400vh] bg-gradient-to-b from-[#E9EDF2] to-[#E9ECF0] border-b border-borderLine"
     >
       <div
         ref={stageRef}

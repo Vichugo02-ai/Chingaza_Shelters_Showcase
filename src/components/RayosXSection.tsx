@@ -299,7 +299,7 @@ function CalloutsOverlay({
             {/* Etiqueta al final de la línea guía */}
             <motion.div
               style={{ left: `${g.labelX}%`, top: `${g.labelY}%` }}
-              className={`absolute ${labelTransform} ${offsetClass} max-w-[230px] sm:max-w-[270px]`}
+              className={`absolute ${labelTransform} ${offsetClass}`}
             >
               <div className="bg-[#101217]/90 backdrop-blur-md border border-white/20 px-3 py-1.5">
                 <span className="font-mono text-[10px] sm:text-[11px] leading-snug tracking-wide text-white block whitespace-nowrap">
@@ -411,7 +411,7 @@ function RayosXScrollStage() {
         className="sticky top-0 h-screen w-full overflow-hidden"
       >
         {/* Capa inferior: shelter normal */}
-        <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-[#CFD3D7] to-[#DBDEE0]">
+        <div className="absolute inset-0 w-full h-full isolate bg-gradient-to-b from-[#EBEFF2] to-[#EBEEF2]">
           <img
             src={SHELTER_IMAGE_URL}
             alt="Vista exterior del shelter Chingaza"
@@ -430,7 +430,7 @@ function RayosXScrollStage() {
         {/* Capa superior: rayos X revelada con clip-path */}
         <motion.div
           style={{ clipPath: isDesktop ? clipPathDesktop : clipPathMobile }}
-          className="absolute inset-0 w-full h-full bg-[#101217] will-change-[clip-path]"
+          className="absolute inset-0 w-full h-full bg-gradient-to-b from-[#0F1217] to-[#181B20] will-change-[clip-path]"
         >
           <img
             src={RAYOS_X_IMAGE_URL}

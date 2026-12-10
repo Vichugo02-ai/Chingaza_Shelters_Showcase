@@ -430,14 +430,14 @@ export const RAYOS_X_CALLOUTS: RayosXCallout[] = [
   {
     id: 'transformador',
     label: 'Transformador 630 kVA',
-    x: 51,
-    y: 46,
+    x: 50,
+    y: 47,
   },
   {
     id: 'tableros-bt',
     label: '4 tableros de BT · 2,0 × 0,8 × 0,8 m',
-    x: 63,
-    y: 44,
+    x: 72,
+    y: 46,
   },
 ];
 
