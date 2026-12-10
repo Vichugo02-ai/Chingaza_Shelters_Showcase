@@ -114,11 +114,11 @@ export const COMPARTMENTS: CompartmentCard[] = [
   {
     index: '01',
     title: 'Media tensión',
-    description: '4 celdas CHINT 12 kV AIS, con ductos de media tensión enterrados desde el poste con caja CS276-1.',
+    description: '4 celdas 36 kV AIS, con ductos de media tensión enterrados desde el poste con caja CS276-1.',
     src: IMAGES.corteMT,
-    alt: 'Corte transversal sala de media tensión con 4 celdas CHINT 12 kV AIS',
-    specLeft: 'VOLTAJE: 12 kV',
-    specRight: '4 CELDAS CHINT AIS',
+    alt: 'Corte transversal sala de media tensión con 4 celdas 36 kV AIS',
+    specLeft: 'VOLTAJE: 36 kV',
+    specRight: '4 CELDAS AIS',
     fig: 'CORTE A-A’ / MEDIA TENSIÓN',
   },
   {
@@ -154,7 +154,7 @@ export const PROGRAM_METRICS: ProgramMetric[] = [
   { label: 'Shelters', value: '19' },
   { label: 'Capacidad Total', value: '11,97', sublabel: 'MVA (19 × 630 kVA)' },
   { label: 'Por Shelter', value: '630', unit: 'kVA' },
-  { label: 'Media Tensión', value: '12', unit: 'kV' },
+  { label: 'Media Tensión', value: '36', unit: 'kV' },
   { label: 'Planta', value: '8 × 3', unit: 'm' },
   { label: 'Elevación', value: '1,5', unit: 'm' },
 ];
@@ -286,11 +286,11 @@ export const CENITAL_MARKERS: CenitalMarker[] = [
   {
     id: '01',
     tag: 'SALA 01 · MT',
-    title: '4 Celdas CHINT 12 kV AIS',
+    title: '4 Celdas 36 kV AIS',
     moduleLabel: 'MÓDULO 01',
     moduleTitle: 'Media Tensión',
     moduleDescription:
-      '4 celdas CHINT 12 kV AIS conectadas mediante ductos de media tensión enterrados desde el poste con caja CS276-1.',
+      '4 celdas 36 kV AIS conectadas mediante ductos de media tensión enterrados desde el poste con caja CS276-1.',
     top: '38%',
     left: '29%',
     accentSquare: 'dark',
@@ -333,7 +333,7 @@ export const TECHNICAL_SPECS: SpecRow[] = [
   { label: 'Techo', value: 'Techo a una agua', column: 'left' },
   { label: 'Elevación y soporte', value: '1,5 m sobre estructura metálica y pedestales de concreto', column: 'left' },
   { label: 'Color exterior', value: 'RAL 9002', column: 'left' },
-  { label: 'Media tensión', value: '4 celdas CHINT 12 kV AIS', column: 'right' },
+  { label: 'Media tensión', value: '4 celdas 36 kV AIS', column: 'right' },
   { label: 'Transformación', value: 'Transformador de 630 kVA', column: 'right' },
   { label: 'Baja tensión', value: '4 tableros de 2,0 × 0,8 × 0,8 m con puerta doble + puerta de personal', column: 'right' },
   { label: 'Plataforma y escalera', value: 'Grating negro de 8 m con barandas amarillas · Escalera paralela a la fachada', column: 'right' },
@@ -355,11 +355,11 @@ export const CROSS_SECTIONS: CrossSectionItem[] = [
     id: 'corte-aa',
     cutCode: "CORTE A-A'",
     title: 'Sala de Media Tensión',
-    shortSpec: '12 kV AIS',
+    shortSpec: '36 kV AIS',
     description:
-      '4 celdas CHINT 12 kV AIS alimentadas por ductos de media tensión enterrados desde el poste con caja CS276-1.',
+      '4 celdas 36 kV AIS alimentadas por ductos de media tensión enterrados desde el poste con caja CS276-1.',
     src: IMAGES.corteMT,
-    alt: 'Corte transversal de la sala de media tensión con 4 celdas CHINT 12 kV AIS',
+    alt: 'Corte transversal de la sala de media tensión con 4 celdas 36 kV AIS',
   },
   {
     id: 'corte-bb',
@@ -423,7 +423,7 @@ export interface RayosXCallout {
 export const RAYOS_X_CALLOUTS: RayosXCallout[] = [
   {
     id: 'celdas-mt',
-    label: '4 celdas CHINT 12 kV AIS',
+    label: '4 celdas 36 kV AIS',
     x: 34,
     y: 45,
   },

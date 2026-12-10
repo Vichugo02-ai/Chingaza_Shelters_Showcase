@@ -113,7 +113,7 @@ export function Footer({
                   Arquitectura modular 8 × 3 m
                 </button>
               </li>
-              <li>Media tensión 12 kV AIS</li>
+              <li>Media tensión 36 kV AIS</li>
               <li>Transformación 630 kVA</li>
               <li>Baja tensión &amp; Tableros</li>
             </ul>

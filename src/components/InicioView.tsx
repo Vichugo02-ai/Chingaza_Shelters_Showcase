@@ -22,6 +22,8 @@ import { ManifestoScrollReveal } from './motion/ManifestoScrollReveal';
 import { StackedCardsSection } from './motion/StackedCardsSection';
 import { DespieceSection } from './DespieceSection';
 import { RayosXSection } from './RayosXSection';
+import { ComparativaSection } from './ComparativaSection';
+import { VerdeOlivaSection } from './VerdeOlivaSection';
 
 interface InicioViewProps {
   onNavigatePage: (page: AppPage, sectionId?: string) => void;
@@ -60,10 +62,10 @@ const BENTO_RENDERS: RenderAsset[] = [
     id: 'bento-mt',
     fig: "CORTE A-A'",
     title: 'Sec. Transversal: Media Tensión',
-    subtitle: 'Ductos y 4 celdas CHINT 12 kV AIS',
+    subtitle: 'Ductos y 4 celdas 36 kV AIS',
     src: IMAGES.corteMT,
     alt: 'Corte transversal sala de media tensión',
-    notes: '4 celdas CHINT 12 kV AIS con ductos de media tensión enterrados desde el poste con caja CS276-1.',
+    notes: '4 celdas 36 kV AIS con ductos de media tensión enterrados desde el poste con caja CS276-1.',
   },
   {
     id: 'bento-tr',
@@ -238,7 +240,7 @@ export function InicioView({
                 title: 'Sec. Transversal: Media Tensión',
                 src: IMAGES.corteMT,
                 alt: 'Corte transversal sala de media tensión',
-                note: 'Ductos y celdas 12 kV',
+                note: 'Ductos y celdas 36 kV',
                 lightboxIdx: 3,
               },
               {
@@ -564,14 +566,17 @@ export function InicioView({
       {/* 09. RAYOS X */}
       <RayosXSection />
 
-      {/* 10. DESPLIEGUE (título, texto y portada-aerea.jpg a ancho completo) */}
+      {/* 10. COMPARATIVA */}
+      <ComparativaSection />
+
+      {/* 11. DESPLIEGUE (título, texto y portada-aerea.jpg a ancho completo) */}
       <section
         className="w-full pt-24 md:pt-32 bg-white border-b border-borderLine"
         id="despliegue"
       >
         <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto text-center px-6 mb-12 md:mb-16">
           <span className="font-mono text-xs font-semibold tracking-widest text-secondaryTxt uppercase block">
-            10 / DESPLIEGUE
+            11 / DESPLIEGUE
           </span>
           <h3 className="font-display text-3xl md:text-5xl font-normal text-ink tracking-tight mt-2 mb-4">
             Mismo shelter. Distinto páramo.
@@ -592,6 +597,8 @@ export function InicioView({
           </div>
         </RevealBlock>
       </section>
+
+      <VerdeOlivaSection />
 
       {/* 10C. ENTORNO (aparición simple subiendo 24 px) */}
       <section
@@ -615,7 +622,7 @@ export function InicioView({
           className="relative z-10 max-w-4xl mx-auto text-center my-auto py-12"
         >
           <span className="font-mono text-xs font-semibold tracking-widest text-white/85 uppercase block mb-3">
-            11 / ENTORNO
+            12 / ENTORNO
           </span>
           <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-light text-white tracking-tight leading-tight text-balance">
             Huella mínima. Páramo intacto.
