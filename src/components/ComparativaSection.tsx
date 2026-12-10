@@ -4,6 +4,7 @@ import { COMPARATIVA_IMG as IMG, GROUPS, KPIS, PROS_CONS } from '../data/compara
 import { useMotionCapabilities } from '../hooks/useMotionConfig';
 import { RevealBlock } from './motion/RevealBlock';
 import { Fact, HuellaPlanta, KpiBar, Photo, SubLabel } from './ComparativaParts';
+import { ComparadorObra } from './ComparadorObra';
 
 export function ComparativaSection() {
   const { enableAnimations } = useMotionCapabilities();
@@ -22,6 +23,8 @@ export function ComparativaSection() {
           Obra convencional en mampostería frente al shelter prefabricado: lo que cada alternativa deja en el páramo, por sitio y en los 19 sitios.
         </p>
       </RevealBlock>
+
+      <ComparadorObra />
 
       <div className="max-w-[1320px] mx-auto px-6 space-y-20 md:space-y-28">
         {/* 10.1 En obra */}
