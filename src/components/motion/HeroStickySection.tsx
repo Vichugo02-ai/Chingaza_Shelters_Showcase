@@ -13,6 +13,7 @@ import {
 } from '../../data/chingazaData';
 import { MONO_EASE, useMotionCapabilities } from '../../hooks/useMotionConfig';
 import { TechnicalImage } from '../TechnicalImage';
+import { srcSetDe } from '../../utils/imagenes';
 import { MotionSafeBoundary } from './MotionSafeBoundary';
 
 interface HeroStickySectionProps {
@@ -87,6 +88,9 @@ function StandaloneHero({
         {animate ? (
           <motion.img
             src={IMAGES.portada}
+            srcSet={srcSetDe(IMAGES.portada)}
+            sizes="100vw"
+            fetchPriority="high"
             alt="Vista aérea del Páramo de Chingaza con tres shelters, vía y lagunas"
             initial={{ scale: 1.12 }}
             animate={{ scale: 1 }}
@@ -96,6 +100,9 @@ function StandaloneHero({
         ) : (
           <img
             src={IMAGES.portada}
+            srcSet={srcSetDe(IMAGES.portada)}
+            sizes="100vw"
+            fetchPriority="high"
             alt="Vista aérea del Páramo de Chingaza con tres shelters, vía y lagunas"
             className="absolute inset-0 w-full h-full object-cover object-bottom"
           />
@@ -318,6 +325,9 @@ function DesktopHeroSticky({ onOpenLightbox }: HeroStickySectionProps) {
           >
             <motion.img
               src={IMAGES.portada}
+              srcSet={srcSetDe(IMAGES.portada)}
+              sizes="100vw"
+              fetchPriority="high"
               alt={centerItem.alt}
               initial={{ scale: 1.12 }}
               animate={{ scale: 1 }}

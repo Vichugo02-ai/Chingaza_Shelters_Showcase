@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
 
 interface MediaVideoProps {
@@ -9,6 +9,7 @@ interface MediaVideoProps {
   buttonPositionClass?: string;
 }
 
+// El video solo se descarga cuando está por aparecer en pantalla, y se pausa cuando sale de ella.
 export function MediaVideo({
   src,
   poster,
@@ -18,6 +19,37 @@ export function MediaVideo({
 }: MediaVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isMuted, setIsMuted] = useState(true);
+  const [inView, setInView] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+        if (entry.isIntersecting) setShouldLoad(true);
+      },
+      { rootMargin: '300px 0px' },
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+    if (inView) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [inView, shouldLoad]);
 
   const toggleSound = () => {
     const nextMuted = !isMuted;
@@ -34,14 +66,14 @@ export function MediaVideo({
     <div className="relative w-full h-full bg-ink overflow-hidden">
       <video
         ref={videoRef}
-        src={src}
+        src={shouldLoad ? src : undefined}
         poster={poster}
         aria-label={ariaLabel}
         autoPlay
         muted={isMuted}
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         className={className}
       />
 

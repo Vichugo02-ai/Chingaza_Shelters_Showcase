@@ -2,9 +2,10 @@ import { useRef, useState, type PointerEvent } from 'react';
 import { ArrowDown, ArrowUp, ChevronsLeftRight } from 'lucide-react';
 import { MEDIA_BASE } from '../config';
 import { COMPARATIVA_IMG, KPIS, type Kpi } from '../data/comparativaData';
+import { srcSetDe } from '../utils/imagenes';
 
 // Ventana a todo el ancho: el mismo sitio con la obra convencional (izquierda) y con el shelter (derecha).
-const OBRA_CONVENCIONAL = `${MEDIA_BASE}/obra-convencional-mismo-encuadre.jpeg`;
+const OBRA_CONVENCIONAL = `${MEDIA_BASE}/obra-convencional-mismo-encuadre.webp`;
 const SHELTER_IZAJE = COMPARATIVA_IMG.izaje;
 
 // Cuántas veces más exige la obra convencional (×6, ×3,5…).
@@ -82,6 +83,8 @@ export function ComparadorObra() {
         <div className="absolute inset-0">
           <img
             src={SHELTER_IZAJE}
+            srcSet={srcSetDe(SHELTER_IZAJE)}
+            sizes="100vw"
             alt="Izaje del shelter sobre sus pedestales en el páramo, con la grúa y las camas bajas en la vía"
             loading="lazy"
             decoding="async"
@@ -101,6 +104,8 @@ export function ComparadorObra() {
         <div className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - pos}% 0 0)` }}>
           <img
             src={OBRA_CONVENCIONAL}
+            srcSet={srcSetDe(OBRA_CONVENCIONAL)}
+            sizes="100vw"
             alt="Obra convencional en mampostería en el mismo sitio del páramo, con cuadrilla, materiales y polisombra"
             loading="lazy"
             decoding="async"

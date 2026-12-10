@@ -3,10 +3,11 @@ import { ChevronsLeftRight } from 'lucide-react';
 import { MEDIA_BASE } from '../config';
 import { IMAGES } from '../data/chingazaData';
 import { RevealBlock } from './motion/RevealBlock';
+import { srcSetDe } from '../utils/imagenes';
 
 const OLIVA = {
-  portada: `${MEDIA_BASE}/portada-aerea-verde-oliva.jpg`,
-  otroSitio: `${MEDIA_BASE}/otro-sitio-verde-oliva.jpg`,
+  portada: `${MEDIA_BASE}/portada-aerea-verde-oliva.webp`,
+  otroSitio: `${MEDIA_BASE}/otro-sitio-verde-oliva.webp`,
 };
 
 interface CompareWindowProps {
@@ -54,6 +55,8 @@ function CompareWindow({ white, olive, title, alt, start = 50 }: CompareWindowPr
       >
         <img
           src={olive}
+          srcSet={srcSetDe(olive)}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           alt={`${alt}, envolvente en verde oliva`}
           loading="lazy"
           decoding="async"
@@ -63,6 +66,8 @@ function CompareWindow({ white, olive, title, alt, start = 50 }: CompareWindowPr
         />
         <img
           src={white}
+          srcSet={srcSetDe(white)}
+          sizes="(min-width: 1024px) 50vw, 100vw"
           alt={`${alt}, envolvente en blanco RAL 9002`}
           loading="lazy"
           decoding="async"

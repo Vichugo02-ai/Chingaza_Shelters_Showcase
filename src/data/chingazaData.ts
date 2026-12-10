@@ -15,39 +15,39 @@ export interface RenderAsset {
 }
 
 export const LOGOS = {
-  onLight: `${MEDIA_BASE}/logo-sem.png`,
-  onDark: `${MEDIA_BASE}/logo-sem-blanco.png`,
+  onLight: `${MEDIA_BASE}/logo-sem.webp`,
+  onDark: `${MEDIA_BASE}/logo-sem-blanco.webp`,
 } as const;
 
 export const IMAGES = {
-  maestra: `${MEDIA_BASE}/maestra.jpg`,
-  dron: `${MEDIA_BASE}/aerea-frontal.jpg`,
-  cenital: `${MEDIA_BASE}/cenital.jpg`,
-  corteLongitudinal: `${MEDIA_BASE}/corte-longitudinal.jpg`,
-  corteMT: `${MEDIA_BASE}/corte-mt.jpg`,
-  corteTR: `${MEDIA_BASE}/corte-transformador.jpg`,
-  corteBT: `${MEDIA_BASE}/corte-bt.jpg`,
-  corteConjunto: `${MEDIA_BASE}/seccion-conjunto.jpg`,
-  otraUbicacion: `${MEDIA_BASE}/otro-sitio.jpg`,
-  portada: `${MEDIA_BASE}/portada-aerea.jpg`,
+  maestra: `${MEDIA_BASE}/maestra.webp`,
+  dron: `${MEDIA_BASE}/aerea-frontal.webp`,
+  cenital: `${MEDIA_BASE}/cenital.webp`,
+  corteLongitudinal: `${MEDIA_BASE}/corte-longitudinal.webp`,
+  corteMT: `${MEDIA_BASE}/corte-mt.webp`,
+  corteTR: `${MEDIA_BASE}/corte-transformador.webp`,
+  corteBT: `${MEDIA_BASE}/corte-bt.webp`,
+  corteConjunto: `${MEDIA_BASE}/seccion-conjunto.webp`,
+  otraUbicacion: `${MEDIA_BASE}/otro-sitio.webp`,
+  portada: `${MEDIA_BASE}/portada-aerea.webp`,
 } as const;
 
 export const VIDEOS = {
   dron: {
     src: `${MEDIA_BASE}/video-dron.mp4`,
-    poster: `${MEDIA_BASE}/poster-video-dron.jpg`,
+    poster: `${MEDIA_BASE}/poster-video-dron.webp`,
   },
   recorrido: {
     src: `${MEDIA_BASE}/video-recorrido.mp4`,
-    poster: `${MEDIA_BASE}/poster-video-recorrido.jpg`,
+    poster: `${MEDIA_BASE}/poster-video-recorrido.webp`,
   },
   escalera: {
     src: `${MEDIA_BASE}/video-escalera.mp4`,
-    poster: `${MEDIA_BASE}/poster-video-escalera.jpg`,
+    poster: `${MEDIA_BASE}/poster-video-escalera.webp`,
   },
   salaBt: {
     src: `${MEDIA_BASE}/video-sala-bt.mp4`,
-    poster: `${MEDIA_BASE}/poster-video-sala-bt.jpg`,
+    poster: `${MEDIA_BASE}/poster-video-sala-bt.webp`,
   },
 } as const;
 

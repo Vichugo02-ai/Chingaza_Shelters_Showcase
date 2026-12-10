@@ -1,2 +1,2 @@
 export const MEDIA_BASE =
-  "https://cdn.jsdelivr.net/gh/Vichugo02-ai/chingaza-media@399f6e718fe3ffe35826838d46fd061cbec9cd33/media";
+  "https://cdn.jsdelivr.net/gh/Vichugo02-ai/chingaza-media@5280e0175e4361a7c2e3d1c44f7fe6f73dba2f60/media";

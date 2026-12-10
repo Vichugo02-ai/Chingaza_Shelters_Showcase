@@ -23,10 +23,10 @@ import { MEDIA_BASE } from '../config';
 // Cifras: estimaciones de orden de magnitud por sitio (subestación Bodega Palacio) y su total para 19 sitios.
 
 export const COMPARATIVA_IMG = {
-  logisticaConvencional: `${MEDIA_BASE}/vista-aerea-logistica-obra-convencional.jpg`,
-  obraConvencional: `${MEDIA_BASE}/obra-convencional-en-construccion.jpg`,
-  convoy: `${MEDIA_BASE}/convoy-en-vista-aerea.jpg`,
-  izaje: `${MEDIA_BASE}/izaje-y-montaje.jpg`,
+  logisticaConvencional: `${MEDIA_BASE}/vista-aerea-logistica-obra-convencional.webp`,
+  obraConvencional: `${MEDIA_BASE}/obra-convencional-en-construccion.webp`,
+  convoy: `${MEDIA_BASE}/convoy-en-vista-aerea.webp`,
+  izaje: `${MEDIA_BASE}/izaje-y-montaje.webp`,
 };
 
 export interface Kpi {

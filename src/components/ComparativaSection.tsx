@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { CircleCheck, CircleX } from 'lucide-react';
-import { COMPARATIVA_IMG as IMG, GROUPS, KPIS, PROS_CONS } from '../data/comparativaData';
+import { COMPARATIVA_IMG as IMG, GROUPS, KPIS } from '../data/comparativaData';
 import { useMotionCapabilities } from '../hooks/useMotionConfig';
 import { RevealBlock } from './motion/RevealBlock';
 import { Fact, HuellaPlanta, KpiBar, Photo, SubLabel } from './ComparativaParts';
@@ -188,58 +187,7 @@ export function ComparativaSection() {
               </div>
             ))}
           </div>
-        </RevealBlock>
-
-        {/* 10.5 Ventajas y desventajas */}
-        <RevealBlock y={24} blur={8}>
-          <SubLabel>10.5 / Ventajas y desventajas</SubLabel>
-          <h4 className="font-display text-2xl md:text-4xl font-normal text-ink tracking-tight max-w-3xl">
-            Cada alternativa tiene lo suyo.
-          </h4>
-          <p className="font-sans text-sm text-secondaryTxt mt-4 mb-8 max-w-3xl">
-            El shelter gana en plazo, pruebas, impacto y ruido. La obra convencional gana en acceso, porque no necesita cama baja ni grúa, y en que su diseño ya está aprobado.
-          </p>
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {PROS_CONS.map((alt) => (
-              <article
-                key={alt.id}
-                className={`border ${alt.id === 'shelter' ? 'border-ink' : 'border-borderLine'} bg-white`}
-              >
-                <header
-                  className={`px-5 py-3 border-b ${alt.id === 'shelter' ? 'bg-ink border-ink' : 'bg-surfaceLow border-borderLine'}`}
-                >
-                  <span
-                    className={`font-mono text-[11px] uppercase tracking-widest font-semibold ${
-                      alt.id === 'shelter' ? 'text-white' : 'text-ink'
-                    }`}
-                  >
-                    {alt.title}
-                  </span>
-                </header>
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  <ul className="p-5 space-y-3 md:border-r border-borderLine">
-                    <li className="font-mono text-[10px] uppercase tracking-widest text-secondaryTxt">Ventajas</li>
-                    {alt.pros.map((t) => (
-                      <li key={t} className="flex gap-2.5">
-                        <CircleCheck className="w-4 h-4 mt-0.5 shrink-0 text-[#2E7D4F]" strokeWidth={1.8} />
-                        <span className="font-sans text-xs leading-relaxed text-ink">{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <ul className="p-5 space-y-3 border-t md:border-t-0 border-borderLine">
-                    <li className="font-mono text-[10px] uppercase tracking-widest text-secondaryTxt">Desventajas</li>
-                    {alt.cons.map((t) => (
-                      <li key={t} className="flex gap-2.5">
-                        <CircleX className="w-4 h-4 mt-0.5 shrink-0 text-[#B4442F]" strokeWidth={1.8} />
-                        <span className="font-sans text-xs leading-relaxed text-ink">{t}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-          <p className="font-mono text-[10px] uppercase tracking-wider text-secondaryTxt mt-8 max-w-4xl leading-relaxed">
+          <p className="font-mono text-[10px] uppercase tracking-wider text-secondaryTxt mt-6 max-w-4xl leading-relaxed">
             Estimaciones de orden de magnitud por sitio, con base en la subestación Bodega Palacio, y su total para 19 sitios. El plazo de ~7 años de la obra convencional está confirmado por el proyecto.
           </p>
         </RevealBlock>

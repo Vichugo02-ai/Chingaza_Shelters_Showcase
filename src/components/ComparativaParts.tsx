@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import type { Kpi } from '../data/comparativaData';
 import { MONO_EASE } from '../hooks/useMotionConfig';
+import { srcSetDe } from '../utils/imagenes';
 
 // Piezas visuales de la sección 10 / COMPARATIVA.
 
@@ -17,6 +18,8 @@ export function Photo({ src, alt, caption, className = '' }: { src: string; alt:
     <div className={`relative overflow-hidden bg-ink ${className}`}>
       <img
         src={src}
+        srcSet={srcSetDe(src)}
+        sizes="(min-width: 1024px) 50vw, 100vw"
         alt={alt}
         loading="lazy"
         decoding="async"
