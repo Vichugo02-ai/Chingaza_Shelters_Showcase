@@ -4,6 +4,7 @@ import { useMotionCapabilities } from '../hooks/useMotionConfig';
 import { RevealBlock } from './motion/RevealBlock';
 import { Fact, HuellaPlanta, KpiBar, Photo, SubLabel } from './ComparativaParts';
 import { ComparadorObra } from './ComparadorObra';
+import { CronogramaObra } from './CronogramaObra';
 
 export function ComparativaSection() {
   const { enableAnimations } = useMotionCapabilities();
@@ -191,6 +192,11 @@ export function ComparativaSection() {
             Estimaciones de orden de magnitud por sitio, con base en la subestación Bodega Palacio, y su total para 19 sitios. El plazo de ~7 años de la obra convencional está confirmado por el proyecto.
           </p>
         </RevealBlock>
+      </div>
+
+      {/* 10.5 Cronograma de la obra convencional, a todo el ancho */}
+      <div className="mt-20 md:mt-28">
+        <CronogramaObra />
       </div>
     </section>
   );
