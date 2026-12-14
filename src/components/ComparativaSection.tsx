@@ -4,7 +4,8 @@ import { useMotionCapabilities } from '../hooks/useMotionConfig';
 import { RevealBlock } from './motion/RevealBlock';
 import { Fact, HuellaPlanta, KpiBar, Photo, SubLabel } from './ComparativaParts';
 import { ComparadorObra } from './ComparadorObra';
-import { CronogramaObra } from './CronogramaObra';
+import { CronogramaSitio } from './CronogramaSitio';
+import { CRONO_CONVENCIONAL, CRONO_SHELTER } from '../data/cronogramas';
 
 export function ComparativaSection() {
   const { enableAnimations } = useMotionCapabilities();
@@ -196,7 +197,12 @@ export function ComparativaSection() {
 
       {/* 10.5 Cronograma de la obra convencional, a todo el ancho */}
       <div className="mt-20 md:mt-28">
-        <CronogramaObra />
+        <CronogramaSitio datos={CRONO_CONVENCIONAL} />
+      </div>
+
+      {/* 10.6 Cronograma del shelter, a todo el ancho */}
+      <div className="mt-20 md:mt-28">
+        <CronogramaSitio datos={CRONO_SHELTER} />
       </div>
     </section>
   );

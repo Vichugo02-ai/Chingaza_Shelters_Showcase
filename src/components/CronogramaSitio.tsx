@@ -1,49 +1,20 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { motion } from 'motion/react';
-import { CloudRain, Hourglass, Pause, Play, RotateCcw } from 'lucide-react';
-import {
-  CONTADORES,
-  CRONO_VIDEO,
-  ETAPAS,
-  MESES_ESCALA,
-  SEMANA_FIN,
-  SEMANA_FIN_CLIMA,
-  SEMANAS_POR_MES,
-  VIDEO_NUDOS,
-  interpolar,
-  semanaDeVideo,
-  videoDeSemana,
-  type Contador,
-  type Etapa,
-} from '../data/cronogramaData';
+import { Hourglass, Pause, Play, RotateCcw } from 'lucide-react';
+import { SEMANAS_POR_MES, interpolar, type Contador, type Cronograma, type Etapa } from '../data/cronogramas';
 import { MONO_EASE, useMotionCapabilities } from '../hooks/useMotionConfig';
 import { RevealBlock } from './motion/RevealBlock';
 import { SubLabel } from './ComparativaParts';
 
-// 10.5 / La obra convencional, semana a semana: video a todo el ancho que recorre un sitio
-// del páramo intacto a la energización, con escala de tiempo, reloj y contadores de huella.
+// Video a todo el ancho que recorre un sitio del páramo intacto a la energización, con escala
+// de tiempo, reloj y contadores de huella. Sirve para la obra convencional (10.5) y el shelter (10.6).
 
 type Estado = 'pausa' | 'reproduciendo' | 'fin';
 
-const CORAL = '#F26B4F';
-const ESCALA_SEMANAS = MESES_ESCALA * SEMANAS_POR_MES;
-const DURACION = VIDEO_NUDOS[VIDEO_NUDOS.length - 1][0];
-
-const unDecimal = (v: number) =>
-  v.toLocaleString('es-CO', {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  });
-const semanas = (v: number) => v.toLocaleString('es-CO', { maximumFractionDigits: 1 });
+const unDecimal = (v: number) => v.toLocaleString('es-CO', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const corto = (v: number) => v.toLocaleString('es-CO', { maximumFractionDigits: 1 });
 const entero = (v: number) => Math.round(v).toLocaleString('es-CO');
 const mesesDe = (sem: number) => sem / SEMANAS_POR_MES;
-const pct = (sem: number) => (sem / ESCALA_SEMANAS) * 100;
-const limitar = (v: number) => Math.min(SEMANA_FIN, Math.max(0, v));
-
-function etapaDe(sem: number): Etapa | null {
-  if (sem >= SEMANA_FIN - 0.01) return null;
-  return ETAPAS.find((e) => sem < e.fin) ?? ETAPAS[ETAPAS.length - 1];
-}
 
 const RAYADO = 'repeating-linear-gradient(135deg, rgba(255,194,14,0.5) 0 3px, transparent 3px 7px)';
 
@@ -68,6 +39,7 @@ function BotonPlay({ estado, onClick, className = '' }: { estado: Estado; onClic
 }
 
 interface EscalaProps {
+  datos: Cronograma;
   semana: number;
   conHitos: boolean;
   onDown: (e: PointerEvent<HTMLDivElement>) => void;
@@ -77,32 +49,34 @@ interface EscalaProps {
   onHito: (sem: number) => void;
 }
 
-function Escala({ semana, conHitos, onDown, onMove, onUp, onKey, onHito }: EscalaProps) {
+function Escala({ datos, semana, conHitos, onDown, onMove, onUp, onKey, onHito }: EscalaProps) {
+  const total = datos.mesesEscala * SEMANAS_POR_MES;
+  const pct = (sem: number) => (sem / total) * 100;
+  const pctMes = (m: number) => (m / datos.mesesEscala) * 100;
+  const ultima = datos.marcasMeses.length - 1;
   return (
     <div className="relative select-none">
       {conHitos && (
         <div className="relative h-10 mb-0.5">
-          {ETAPAS.map((e, i) => {
+          {datos.etapas.map((e, i) => {
             const alcanzado = semana >= e.fin - 0.01;
-            const alto = i % 2 === 0;
+            const p = pct(e.fin);
+            const desplazar = p < 8 ? '-12px' : p > 92 ? 'calc(-100% + 12px)' : '-50%';
             return (
-              <button
-                key={e.id}
-                type="button"
-                onClick={() => onHito(e.fin)}
-                title={`${e.nombre} · semana ${semanas(e.fin)}`}
-                className="absolute bottom-0 -translate-x-1/2 flex flex-col items-center cursor-pointer group"
-                style={{ left: `${pct(e.fin)}%`, height: alto ? 40 : 22 }}
-              >
-                <span
-                  className={`font-mono text-[10px] uppercase tracking-wider whitespace-nowrap leading-none transition-colors ${
-                    alcanzado ? 'text-accentYellow' : 'text-white/55 group-hover:text-white'
+              <div key={e.id} className="absolute bottom-0" style={{ left: `${p}%`, height: i % 2 === 0 ? 40 : 22 }}>
+                <button
+                  type="button"
+                  onClick={() => onHito(e.fin)}
+                  title={`${e.nombre} · semana ${corto(e.fin)}`}
+                  className={`absolute top-0 left-0 font-mono text-[10px] uppercase tracking-wider whitespace-nowrap leading-none cursor-pointer transition-colors ${
+                    alcanzado ? 'text-accentYellow' : 'text-white/55 hover:text-white'
                   }`}
+                  style={{ transform: `translateX(${desplazar})` }}
                 >
                   {e.hito}
-                </span>
-                <span className={`flex-1 w-px mt-1 transition-colors ${alcanzado ? 'bg-accentYellow/70' : 'bg-white/25'}`} />
-              </button>
+                </button>
+                <span className={`absolute left-0 top-[14px] bottom-0 w-px transition-colors ${alcanzado ? 'bg-accentYellow/70' : 'bg-white/25'}`} />
+              </div>
             );
           })}
         </div>
@@ -111,11 +85,11 @@ function Escala({ semana, conHitos, onDown, onMove, onUp, onKey, onHito }: Escal
       <div
         role="slider"
         tabIndex={0}
-        aria-label="Escala de tiempo de la obra convencional, en semanas"
+        aria-label="Escala de tiempo de la obra, en semanas"
         aria-valuemin={0}
-        aria-valuemax={SEMANA_FIN}
+        aria-valuemax={datos.semanaFin}
         aria-valuenow={Math.round(semana * 10) / 10}
-        aria-valuetext={`Semana ${semanas(semana)}, mes ${unDecimal(mesesDe(semana))}`}
+        aria-valuetext={`Semana ${corto(semana)}, mes ${unDecimal(mesesDe(semana))}`}
         className="relative py-3 cursor-pointer touch-none outline-none focus-visible:ring-2 focus-visible:ring-accentYellow"
         onPointerDown={onDown}
         onPointerMove={onMove}
@@ -124,16 +98,18 @@ function Escala({ semana, conHitos, onDown, onMove, onUp, onKey, onHito }: Escal
         onKeyDown={onKey}
       >
         <div className="relative h-2 bg-white/15">
-          <div
-            className="absolute inset-y-0 border-x border-accentYellow/60"
-            style={{
-              left: `${pct(SEMANA_FIN)}%`,
-              width: `${pct(SEMANA_FIN_CLIMA) - pct(SEMANA_FIN)}%`,
-              backgroundImage: RAYADO,
-            }}
-          />
+          {datos.franjaHasta !== undefined && (
+            <div
+              className="absolute inset-y-0 border-x border-accentYellow/60"
+              style={{
+                left: `${pct(datos.semanaFin)}%`,
+                width: `${pct(datos.franjaHasta) - pct(datos.semanaFin)}%`,
+                backgroundImage: RAYADO,
+              }}
+            />
+          )}
           <div className="absolute inset-y-0 left-0 bg-accentYellow" style={{ width: `${pct(semana)}%` }} />
-          {ETAPAS.map((e) => (
+          {datos.etapas.map((e) => (
             <span
               key={e.id}
               className={`absolute top-1/2 w-2.5 h-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 border transition-colors ${
@@ -148,22 +124,22 @@ function Escala({ semana, conHitos, onDown, onMove, onUp, onKey, onHito }: Escal
           />
         </div>
         <div className="relative h-2">
-          {Array.from({ length: MESES_ESCALA + 1 }, (_, m) => (
-            <span key={m} className="absolute top-0 w-px h-2 bg-white/35" style={{ left: `${(m / MESES_ESCALA) * 100}%` }} />
+          {datos.marcasMeses.map((m) => (
+            <span key={m} className="absolute top-0 w-px h-2 bg-white/35" style={{ left: `${pctMes(m)}%` }} />
           ))}
         </div>
       </div>
 
       <div className="relative h-4 -mt-2">
-        {Array.from({ length: MESES_ESCALA + 1 }, (_, m) => (
+        {datos.marcasMeses.map((m, i) => (
           <span
             key={m}
             className={`absolute top-0 font-mono text-[10px] uppercase tracking-wider text-white/60 whitespace-nowrap ${
-              m === 0 ? '' : m === MESES_ESCALA ? '-translate-x-full' : '-translate-x-1/2'
+              i === 0 ? '' : i === ultima ? '-translate-x-full' : '-translate-x-1/2'
             }`}
-            style={{ left: `${(m / MESES_ESCALA) * 100}%` }}
+            style={{ left: `${pctMes(m)}%` }}
           >
-            {conHitos ? `Mes ${m}` : m}
+            {conHitos ? `Mes ${corto(m)}` : corto(m)}
           </span>
         ))}
       </div>
@@ -171,47 +147,52 @@ function Escala({ semana, conHitos, onDown, onMove, onUp, onKey, onHito }: Escal
   );
 }
 
-function Reloj({ semana, compacto = false }: { semana: number; compacto?: boolean }) {
+function Reloj({ datos, semana, compacto = false }: { datos: Cronograma; semana: number; compacto?: boolean }) {
   const meses = mesesDe(semana);
+  const max = datos.mesesEscala;
   const S = compacto ? 40 : 64;
   const R = compacto ? 16 : 26;
   const W = compacto ? 3 : 4;
   const C = 2 * Math.PI * R;
-  const climaIni = mesesDe(SEMANA_FIN) / MESES_ESCALA;
-  const climaFin = mesesDe(SEMANA_FIN_CLIMA) / MESES_ESCALA;
   const c = S / 2;
+  const franja =
+    datos.franjaHasta !== undefined ? { ini: mesesDe(datos.semanaFin) / max, fin: mesesDe(datos.franjaHasta) / max } : null;
   return (
     <div className="flex items-center gap-3">
       <div className="relative shrink-0" style={{ width: S, height: S }}>
         <svg viewBox={`0 0 ${S} ${S}`} className="absolute inset-0 -rotate-90" aria-hidden="true">
           <circle cx={c} cy={c} r={R} fill="none" stroke="rgba(255,255,255,0.15)" strokeWidth={W} />
-          <circle
-            cx={c}
-            cy={c}
-            r={R}
-            fill="none"
-            stroke="rgba(255,194,14,0.4)"
-            strokeWidth={W}
-            strokeDasharray={`${(climaFin - climaIni) * C} ${C}`}
-            strokeDashoffset={-climaIni * C}
-          />
-          <circle cx={c} cy={c} r={R} fill="none" stroke="#FFC20E" strokeWidth={W} strokeDasharray={`${(meses / MESES_ESCALA) * C} ${C}`} />
-          {Array.from({ length: MESES_ESCALA }, (_, m) => {
-            const a = (m / MESES_ESCALA) * 2 * Math.PI;
-            const r1 = R + W / 2 + 1;
-            const r2 = r1 + (compacto ? 2 : 3);
-            return (
-              <line
-                key={m}
-                x1={c + Math.cos(a) * r1}
-                y1={c + Math.sin(a) * r1}
-                x2={c + Math.cos(a) * r2}
-                y2={c + Math.sin(a) * r2}
-                stroke="rgba(255,255,255,0.55)"
-                strokeWidth={1}
-              />
-            );
-          })}
+          {franja && (
+            <circle
+              cx={c}
+              cy={c}
+              r={R}
+              fill="none"
+              stroke="rgba(255,194,14,0.4)"
+              strokeWidth={W}
+              strokeDasharray={`${(franja.fin - franja.ini) * C} ${C}`}
+              strokeDashoffset={-franja.ini * C}
+            />
+          )}
+          <circle cx={c} cy={c} r={R} fill="none" stroke="#FFC20E" strokeWidth={W} strokeDasharray={`${Math.min(1, meses / max) * C} ${C}`} />
+          {datos.marcasMeses
+            .filter((m) => m < max)
+            .map((m) => {
+              const a = (m / max) * 2 * Math.PI;
+              const r1 = R + W / 2 + 1;
+              const r2 = r1 + (compacto ? 2 : 3);
+              return (
+                <line
+                  key={m}
+                  x1={c + Math.cos(a) * r1}
+                  y1={c + Math.sin(a) * r1}
+                  x2={c + Math.cos(a) * r2}
+                  y2={c + Math.sin(a) * r2}
+                  stroke="rgba(255,255,255,0.55)"
+                  strokeWidth={1}
+                />
+              );
+            })}
         </svg>
         <Hourglass className={`absolute inset-0 m-auto text-white ${compacto ? 'w-3.5 h-3.5' : 'w-5 h-5'}`} strokeWidth={1.6} />
       </div>
@@ -219,7 +200,7 @@ function Reloj({ semana, compacto = false }: { semana: number; compacto?: boolea
         {!compacto && <div className="text-[10px] uppercase tracking-widest text-white/60 mb-0.5">Tiempo de obra</div>}
         <div className="whitespace-nowrap">
           <span className={`${compacto ? 'text-sm' : 'text-2xl'} font-semibold tabular-nums`}>Mes {unDecimal(meses)}</span>
-          <span className={`${compacto ? 'text-[10px]' : 'text-xs'} text-white/55`}> / {MESES_ESCALA}</span>
+          <span className={`${compacto ? 'text-[10px]' : 'text-xs'} text-white/55`}> / {corto(max)}</span>
         </div>
         <div className={`${compacto ? 'text-[10px]' : 'text-[11px]'} text-white/70 tabular-nums whitespace-nowrap`}>
           Semana {unDecimal(semana)}
@@ -231,12 +212,14 @@ function Reloj({ semana, compacto = false }: { semana: number; compacto?: boolea
 
 function Tarjeta({
   c,
+  acento,
   semana,
   index,
   animar,
   atenuar = false,
 }: {
   c: Contador;
+  acento: string;
   semana: number;
   index: number;
   animar: boolean;
@@ -254,7 +237,7 @@ function Tarjeta({
     >
       <div className="flex items-center gap-2 min-w-0">
         <span className="w-7 h-7 shrink-0 border border-white/25 flex items-center justify-center">
-          <Icon className="w-3.5 h-3.5" style={{ color: CORAL }} strokeWidth={1.8} />
+          <Icon className="w-3.5 h-3.5" style={{ color: acento }} strokeWidth={1.8} />
         </span>
         <span className="font-mono text-[10px] uppercase tracking-wider text-white/85 leading-tight">{c.label}</span>
       </div>
@@ -263,7 +246,7 @@ function Tarjeta({
         {c.unidad && <span className="font-mono text-xs text-white/70">{c.unidad}</span>}
       </div>
       <div className="mt-2 h-1 bg-white/15">
-        <div className="h-full" style={{ width: `${(valor / c.total) * 100}%`, background: CORAL }} />
+        <div className="h-full" style={{ width: `${(valor / c.total) * 100}%`, background: acento }} />
       </div>
       <div className="mt-1.5 font-sans text-[10px] leading-snug text-white/55">
         de ~{entero(c.total)}
@@ -273,9 +256,15 @@ function Tarjeta({
   );
 }
 
-function TituloEtapa({ semana }: { semana: number }) {
-  const etapa = etapaDe(semana);
-  const n = etapa ? ETAPAS.indexOf(etapa) + 1 : ETAPAS.length;
+function etapaDe(datos: Cronograma, sem: number): Etapa | null {
+  if (sem >= datos.semanaFin - 0.01) return null;
+  return datos.etapas.find((e) => sem < e.fin) ?? datos.etapas[datos.etapas.length - 1];
+}
+
+function TituloEtapa({ datos, semana }: { datos: Cronograma; semana: number }) {
+  const etapa = etapaDe(datos, semana);
+  const n = etapa ? datos.etapas.indexOf(etapa) + 1 : datos.etapas.length;
+  const IconoFin = datos.fin.icono;
   return (
     <motion.div
       key={etapa?.id ?? 'fin'}
@@ -285,33 +274,35 @@ function TituloEtapa({ semana }: { semana: number }) {
     >
       <span className="font-mono text-[11px] uppercase tracking-widest text-accentYellow">
         {etapa
-          ? `Etapa ${n} de ${ETAPAS.length} · semanas ${semanas(etapa.ini)}–${semanas(etapa.fin)}`
-          : `Semana ${semanas(SEMANA_FIN)} · obra terminada`}
+          ? `Etapa ${n} de ${datos.etapas.length} · semanas ${corto(etapa.ini)}–${corto(etapa.fin)}`
+          : `Semana ${corto(datos.semanaFin)} · obra terminada`}
       </span>
-      <h5 className="font-display text-3xl xl:text-5xl font-normal text-white tracking-tight mt-1">
-        {etapa ? etapa.nombre : 'Sitio energizado'}
-      </h5>
+      <h5 className="font-display text-3xl xl:text-5xl font-normal text-white tracking-tight mt-1">{etapa ? etapa.nombre : datos.fin.titulo}</h5>
       {!etapa && (
         <p className="flex items-center gap-2 font-sans text-sm text-white/75 mt-2">
-          <CloudRain className="w-4 h-4 text-accentYellow shrink-0" strokeWidth={1.8} />
-          Con lluvia y frío, la obra puede llegar a la semana {SEMANA_FIN_CLIMA}.
+          <IconoFin className="w-4 h-4 text-accentYellow shrink-0" strokeWidth={1.8} />
+          {datos.fin.nota}
         </p>
       )}
     </motion.div>
   );
 }
 
-function LeyendaClima() {
+function Leyenda({ datos }: { datos: Cronograma }) {
+  const Icono = datos.leyenda.icono;
   return (
     <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-white/60">
-      <span className="w-6 h-2.5 border border-accentYellow/60 shrink-0" style={{ backgroundImage: RAYADO }} />
-      Lluvia y frío: hasta la semana {SEMANA_FIN_CLIMA} (≈
-      {unDecimal(mesesDe(SEMANA_FIN_CLIMA))} meses)
+      {datos.franjaHasta !== undefined ? (
+        <span className="w-6 h-2.5 border border-accentYellow/60 shrink-0" style={{ backgroundImage: RAYADO }} />
+      ) : (
+        Icono && <Icono className="w-3.5 h-3.5 shrink-0" style={{ color: datos.acento }} strokeWidth={1.8} />
+      )}
+      {datos.leyenda.texto}
     </span>
   );
 }
 
-export function CronogramaObra() {
+export function CronogramaSitio({ datos }: { datos: Cronograma }) {
   const { enableAnimations } = useMotionCapabilities();
   const marcoRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -319,17 +310,28 @@ export function CronogramaObra() {
   const [estado, setEstado] = useState<Estado>('pausa');
   const [cargar, setCargar] = useState(false);
   const [enVista, setEnVista] = useState(false);
-  const [src, setSrc] = useState(CRONO_VIDEO.desktop);
+  const [movil, setMovil] = useState(false);
   const usuarioPausa = useRef(false);
   const arrastrando = useRef(false);
   const pendiente = useRef<number | null>(null);
   const estadoRef = useRef<Estado>('pausa');
   estadoRef.current = estado;
 
-  // Video liviano en celular.
+  const escalaSemanas = datos.mesesEscala * SEMANAS_POR_MES;
+  const duracion = datos.videoNudos[datos.videoNudos.length - 1][0];
+  const limitar = (v: number) => Math.min(datos.semanaFin, Math.max(0, v));
+  const semanaDeVideo = (seg: number) => interpolar(datos.videoNudos, seg);
+  const videoDeSemana = (sem: number) =>
+    interpolar(
+      datos.videoNudos.map(([s, w]) => [w, s] as [number, number]),
+      sem,
+    );
+
+  // Video liviano en celular. La ruta sale siempre de los datos actuales, aunque cambie MEDIA_BASE.
   useEffect(() => {
-    if (window.matchMedia('(max-width: 767px)').matches) setSrc(CRONO_VIDEO.movil);
+    setMovil(window.matchMedia('(max-width: 767px)').matches);
   }, []);
+  const src = movil ? datos.video.movil : datos.video.desktop;
 
   // Descarga cuando está cerca; reproduce cuando se ve al menos un tercio.
   useEffect(() => {
@@ -358,7 +360,7 @@ export function CronogramaObra() {
       return;
     }
     if (enableAnimations && !usuarioPausa.current && estadoRef.current !== 'fin') v.play().catch(() => {});
-  }, [enVista, cargar, enableAnimations]);
+  }, [enVista, cargar, enableAnimations, src]);
 
   // Mientras corre, la escala sigue al video.
   useEffect(() => {
@@ -394,7 +396,7 @@ export function CronogramaObra() {
     if (estadoRef.current === 'fin') setEstado('pausa');
     const v = videoRef.current;
     if (!v) return;
-    const t = Math.min(videoDeSemana(s), (v.duration || DURACION) - 0.05);
+    const t = Math.min(videoDeSemana(s), (v.duration || duracion) - 0.05);
     if (v.readyState < 1 || v.seeking) {
       pendiente.current = t;
     } else {
@@ -431,7 +433,7 @@ export function CronogramaObra() {
 
   const semanaDesdeX = (el: HTMLElement, clientX: number) => {
     const r = el.getBoundingClientRect();
-    return ((clientX - r.left) / r.width) * ESCALA_SEMANAS;
+    return ((clientX - r.left) / r.width) * escalaSemanas;
   };
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -446,13 +448,14 @@ export function CronogramaObra() {
     arrastrando.current = false;
   };
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
+    const paso = datos.semanaFin / 40;
     const pasos: Record<string, number> = {
-      ArrowRight: 0.5,
-      ArrowUp: 0.5,
-      ArrowLeft: -0.5,
-      ArrowDown: -0.5,
-      PageUp: 4,
-      PageDown: -4,
+      ArrowRight: paso,
+      ArrowUp: paso,
+      ArrowLeft: -paso,
+      ArrowDown: -paso,
+      PageUp: paso * 8,
+      PageDown: -paso * 8,
     };
     if (e.key in pasos) {
       e.preventDefault();
@@ -461,7 +464,7 @@ export function CronogramaObra() {
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
       pausar();
-      irA(e.key === 'Home' ? 0 : SEMANA_FIN);
+      irA(e.key === 'Home' ? 0 : datos.semanaFin);
     }
   };
   const onHito = (sem: number) => {
@@ -469,21 +472,16 @@ export function CronogramaObra() {
     irA(sem);
   };
 
-  const escalaProps = { semana, onDown, onMove, onUp, onKey, onHito };
-  const etapa = etapaDe(semana);
+  const escalaProps = { datos, semana, onDown, onMove, onUp, onKey, onHito };
+  const etapa = etapaDe(datos, semana);
 
   return (
     <div className="w-full">
       <RevealBlock y={24} blur={8} className="max-w-[1320px] mx-auto px-6 mb-8 md:mb-10">
-        <SubLabel>10.5 / La obra convencional, semana a semana</SubLabel>
+        <SubLabel>{datos.rotulo}</SubLabel>
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
-          <h4 className="font-display text-2xl md:text-4xl font-normal text-ink tracking-tight max-w-2xl">
-            Más de cinco meses de obra en cada sitio.
-          </h4>
-          <p className="font-sans text-sm text-secondaryTxt max-w-md">
-            Un sitio, del páramo intacto a la energización. La escala corre sola; arrástrala o toca un hito para recorrer la obra y ver cómo
-            se acumula su huella.
-          </p>
+          <h4 className="font-display text-2xl md:text-4xl font-normal text-ink tracking-tight max-w-2xl">{datos.titulo}</h4>
+          <p className="font-sans text-sm text-secondaryTxt max-w-md">{datos.texto}</p>
         </div>
       </RevealBlock>
 
@@ -495,18 +493,18 @@ export function CronogramaObra() {
           <video
             ref={videoRef}
             src={cargar ? src : undefined}
-            poster={CRONO_VIDEO.poster}
+            poster={datos.video.poster}
             muted
             playsInline
             preload={cargar ? 'auto' : 'none'}
-            aria-label="Obra convencional de una subestación en el páramo, del terreno intacto a la energización"
+            aria-label={datos.videoAria}
             className="absolute inset-0 w-full h-full object-cover object-[55%_50%]"
             onPlay={() => setEstado('reproduciendo')}
             onPause={() => {
               if (!videoRef.current?.ended) setEstado('pausa');
             }}
             onEnded={() => {
-              setSemana(SEMANA_FIN);
+              setSemana(datos.semanaFin);
               setEstado('fin');
             }}
             onSeeked={aplicarPendiente}
@@ -521,26 +519,28 @@ export function CronogramaObra() {
                 <div className="flex-1 min-w-0">
                   <Escala conHitos {...escalaProps} />
                   <div className="flex items-center justify-between gap-4 mt-2">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-white/50">Arrastra la escala o toca un hito</span>
-                    <LeyendaClima />
+                    <span className="hidden xl:inline font-mono text-[10px] uppercase tracking-wider text-white/50">
+                      Arrastra la escala o toca un hito
+                    </span>
+                    <Leyenda datos={datos} />
                   </div>
                 </div>
                 <div className="shrink-0 bg-ink/60 backdrop-blur-md border border-white/15 px-4 py-3">
-                  <Reloj semana={semana} />
+                  <Reloj datos={datos} semana={semana} />
                 </div>
               </div>
             </div>
 
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 via-ink/55 to-transparent px-6 xl:px-10 pt-24 pb-6">
               <div className="flex items-end justify-between gap-6 mb-5">
-                <TituloEtapa semana={semana} />
+                <TituloEtapa datos={datos} semana={semana} />
                 <span className="shrink-0">
-                  <span className="technical-chip">Render conceptual · obra convencional</span>
+                  <span className="technical-chip">{datos.chip}</span>
                 </span>
               </div>
               <div className="grid grid-cols-7 gap-2.5 xl:gap-3">
-                {CONTADORES.map((c, i) => (
-                  <Tarjeta key={c.id} c={c} semana={semana} index={i} animar={enableAnimations} />
+                {datos.contadores.map((c, i) => (
+                  <Tarjeta key={c.id} c={c} acento={datos.acento} semana={semana} index={i} animar={enableAnimations} />
                 ))}
               </div>
             </div>
@@ -552,7 +552,7 @@ export function CronogramaObra() {
               <span className="technical-chip">Render conceptual</span>
             </div>
             <div className="absolute top-3 right-3 bg-ink/75 backdrop-blur-sm border border-white/15 px-2.5 py-2">
-              <Reloj semana={semana} compacto />
+              <Reloj datos={datos} semana={semana} compacto />
             </div>
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-3 pt-10 pb-3">
               <motion.p
@@ -563,9 +563,9 @@ export function CronogramaObra() {
                 className="font-sans text-sm text-white"
               >
                 <span className="font-mono text-[10px] uppercase tracking-wider text-accentYellow mr-2">
-                  {etapa ? `${ETAPAS.indexOf(etapa) + 1}/${ETAPAS.length}` : 'Fin'}
+                  {etapa ? `${datos.etapas.indexOf(etapa) + 1}/${datos.etapas.length}` : 'Fin'}
                 </span>
-                {etapa ? etapa.nombre : 'Sitio energizado'}
+                {etapa ? etapa.nombre : datos.fin.titulo}
               </motion.p>
             </div>
           </div>
@@ -581,20 +581,22 @@ export function CronogramaObra() {
           <div className="mt-3 flex flex-col gap-1.5">
             <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
               Escala en meses ·{' '}
-              {etapa ? `próximo hito: ${etapa.hito}, semana ${semanas(etapa.fin)}` : `energización en la semana ${semanas(SEMANA_FIN)}`}
+              {etapa
+                ? `próximo hito: ${etapa.hito}, semana ${corto(etapa.fin)}`
+                : `energización en la semana ${corto(datos.semanaFin)}`}
             </span>
-            <LeyendaClima />
+            <Leyenda datos={datos} />
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-5">
-            {CONTADORES.map((c, i) => (
-              <Tarjeta key={c.id} c={c} semana={semana} index={i} animar={enableAnimations} atenuar />
+            {datos.contadores.map((c, i) => (
+              <Tarjeta key={c.id} c={c} acento={datos.acento} semana={semana} index={i} animar={enableAnimations} atenuar />
             ))}
           </div>
         </div>
       </div>
 
       <ul className="sr-only">
-        {CONTADORES.map((c) => (
+        {datos.contadores.map((c) => (
           <li key={c.id}>
             {c.label}: ~{entero(c.total)} {c.unidad} por sitio ({c.detalle}).
           </li>
@@ -602,9 +604,7 @@ export function CronogramaObra() {
       </ul>
 
       <p className="max-w-[1320px] mx-auto px-6 font-mono text-[10px] uppercase tracking-wider text-secondaryTxt mt-6 leading-relaxed">
-        Cronograma estimado de un sitio con obra convencional (Bodega Palacio): punto medio del rango de 19–28 semanas. Los contadores
-        avanzan de forma lineal dentro de las etapas en que ocurre cada actividad y terminan en las cifras por sitio de la tabla. Video:
-        render conceptual.
+        {datos.nota}
       </p>
     </div>
   );
