@@ -246,11 +246,11 @@ function Tarjeta({
         {c.unidad && <span className="font-mono text-xs text-white/70">{c.unidad}</span>}
       </div>
       <div className="mt-2 h-1 bg-white/15">
-        <div className="h-full" style={{ width: `${(valor / c.total) * 100}%`, background: acento }} />
+        <div className="h-full" style={{ width: `${c.total > 0 ? (valor / c.total) * 100 : 0}%`, background: acento }} />
       </div>
       <div className="mt-1.5 font-sans text-[10px] leading-snug text-white/55">
-        de ~{entero(c.total)}
-        {c.unidad ? ` ${c.unidad}` : ''} · {c.detalle}
+        {c.total > 0 && `de ~${entero(c.total)}${c.unidad ? ` ${c.unidad}` : ''} · `}
+        {c.detalle}
       </div>
     </motion.div>
   );
